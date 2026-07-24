@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:comparator" },
+    "S": { "item": "redstoneflightcontrolset:paired_input" }
+  },
+  "pattern": [
+    " # ",
+    "#S#",
+    " # "
+  ],
+  "result": {
+    "count": 2,
+    "id": "redstoneflightcontrolset:add_minuser"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": { "item": "minecraft:iron_ingot" },
+    "X": { "item": "minecraft:shears" }
+  },
+  "pattern": [
+    " #",
+    "#X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:plier"
+  }
+}

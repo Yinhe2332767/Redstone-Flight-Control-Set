@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:signal_diffuser" },
+    { "item": "redstoneflightcontrolset:add_minuser" }
+  ],
+  "result": {
+    "count": 2,
+    "id": "redstoneflightcontrolset:diff_shift_paired_output"
+  }
+}

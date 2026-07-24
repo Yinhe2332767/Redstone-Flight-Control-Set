@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:comparator" },
+    "S": { "item": "minecraft:smooth_stone" }
+  },
+  "pattern": [
+    " # ",
+    "#S#",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:paired_input"
+  }
+}

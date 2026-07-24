@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "redstoneflightcontrolset:paired_input" },
+    "R": { "item": "minecraft:redstone" },
+    "T": { "item": "minecraft:redstone_torch" }
+  },
+  "pattern": [
+    " T ",
+    "R#R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:osci_detector"
+  }
+}

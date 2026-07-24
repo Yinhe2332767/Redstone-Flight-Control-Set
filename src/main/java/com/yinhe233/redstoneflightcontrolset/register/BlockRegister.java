@@ -1,0 +1,67 @@
+package com.yinhe233.redstoneflightcontrolset.register;
+
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
+import com.yinhe233.redstoneflightcontrolset.block.*;
+
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class BlockRegister {
+
+        public static final DeferredRegister.Blocks BLOCKS =
+                DeferredRegister.createBlocks(RedstoneFlightControlSet.MOD_ID);
+        
+        public static final DeferredBlock<AddMinuserBlock> ADD_MINUSER =
+                BLOCKS.register("add_minuser", () -> new AddMinuserBlock(AddMinuserBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<AnalogMetBlock> ANALOG_MET =
+                BLOCKS.register("analog_met", () -> new AnalogMetBlock(AnalogMetBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<CommonShiftPairedOutput> COMM_SHIFT_PAIRED_OUTPUT =
+                BLOCKS.register("comm_shift_paired_output", () -> new CommonShiftPairedOutput(CommonShiftPairedOutput.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<CrossPIDerBlock> CROSS_PIDER =
+                BLOCKS.register("cross_pider", () -> new CrossPIDerBlock(CrossPIDerBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<DifferShiftPairedOutput> DIFF_SHIFT_PAIRED_OUTPUT =
+                BLOCKS.register("diff_shift_paired_output", () -> new DifferShiftPairedOutput(DifferShiftPairedOutput.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<FourAdderBlock> FOUR_ADDER =
+                BLOCKS.register("four_adder", () -> new FourAdderBlock(FourAdderBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<FourMinuserBlock> FOUR_MINUSER =
+                BLOCKS.register("four_minuser", () -> new FourMinuserBlock(FourMinuserBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<HalfAddMinuserBlock> HALF_ADD_MINUSER =
+                BLOCKS.register("half_add_minuser", () -> new HalfAddMinuserBlock(HalfAddMinuserBlock.BLOCK_PROPERTIES));
+        
+        public static final DeferredBlock<HalfAdderBlock> HALF_ADDER =
+                BLOCKS.register("half_adder", () -> new HalfAdderBlock(HalfAdderBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<HalfMinuserBlock> HALF_MINUSER =
+                BLOCKS.register("half_minuser", () -> new HalfMinuserBlock(HalfMinuserBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<OscillationDetectorBlock> OSCI_DETECTOR =
+                BLOCKS.register("osci_detector", () -> new OscillationDetectorBlock(OscillationDetectorBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<PWMerBlock> PWMER =
+                BLOCKS.register("pwmer", () -> new PWMerBlock(PWMerBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<PIDerBlock> PIDER =
+                BLOCKS.register("pider", () -> new PIDerBlock(PIDerBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<PairedInputBlock> PAIRED_INPUT =
+                BLOCKS.register("paired_input", () -> new PairedInputBlock(PairedInputBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<PairedOutputBlock> PAIRED_OUTPUT =
+                BLOCKS.register("paired_output", () -> new PairedOutputBlock(PairedOutputBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<SignalDiffuserBlock> SIGNAL_DIFFUSER =
+                BLOCKS.register("signal_diffuser", () -> new SignalDiffuserBlock(SignalDiffuserBlock.BLOCK_PROPERTIES));    
+        
+        public static final DeferredBlock<SignalPasserBlock> SIGNAL_PASSER =
+                BLOCKS.register("signal_passer", () -> new SignalPasserBlock(SignalPasserBlock.BLOCK_PROPERTIES));    
+                
+        public static final DeferredBlock<QuadDecoderBlock> QUAD_DECODER =
+                BLOCKS.register("quad_decoder", () -> new QuadDecoderBlock(QuadDecoderBlock.BLOCK_PROPERTIES));
+}

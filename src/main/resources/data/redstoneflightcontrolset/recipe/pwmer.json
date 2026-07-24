@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:comparator" },
+    "T": { "tag": "c:stones" },
+    "R": { "item": "minecraft:redstone_torch" },
+    "S": { "item": "minecraft:redstone" }
+  },
+  "pattern": [
+    " ST",
+    "#TR",
+    "## "
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:pwmer"
+  }
+}

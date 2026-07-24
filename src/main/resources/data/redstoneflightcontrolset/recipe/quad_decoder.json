@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:paired_input" },
+    { "item": "minecraft:gold_ingot" },
+    { "item": "redstoneflightcontrolset:paired_output" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:quad_decoder"
+  }
+}

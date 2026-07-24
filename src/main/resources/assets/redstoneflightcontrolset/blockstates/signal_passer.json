@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "redstoneflightcontrolset:block/signal_passer"},
+    "facing=east":  { "model": "redstoneflightcontrolset:block/signal_passer"},
+    "facing=south": { "model": "redstoneflightcontrolset:block/signal_passer"},
+    "facing=west":  { "model": "redstoneflightcontrolset:block/signal_passer"},
+    "facing=up":  { "model": "redstoneflightcontrolset:block/signal_passer"},
+    "facing=down":  { "model": "redstoneflightcontrolset:block/signal_passer"}
+  }
+}

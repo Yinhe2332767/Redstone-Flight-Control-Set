@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north,activated=false": { "model": "redstoneflightcontrolset:block/pider", "y": 0},
+    "facing=east,activated=false":  { "model": "redstoneflightcontrolset:block/pider", "y": 90},
+    "facing=south,activated=false": { "model": "redstoneflightcontrolset:block/pider", "y": 180},
+    "facing=west,activated=false":  { "model": "redstoneflightcontrolset:block/pider", "y": 270},
+    "facing=up,activated=false":  { "model": "redstoneflightcontrolset:block/pider"},
+    "facing=down,activated=false":  { "model": "redstoneflightcontrolset:block/pider"},
+    "facing=north,activated=true": { "model": "redstoneflightcontrolset:block/pider_active", "y": 0},
+    "facing=east,activated=true":  { "model": "redstoneflightcontrolset:block/pider_active", "y": 90},
+    "facing=south,activated=true": { "model": "redstoneflightcontrolset:block/pider_active", "y": 180},
+    "facing=west,activated=true":  { "model": "redstoneflightcontrolset:block/pider_active", "y": 270},
+    "facing=up,activated=true":  { "model": "redstoneflightcontrolset:block/pider_active"},
+    "facing=down,activated=true":  { "model": "redstoneflightcontrolset:block/pider_active"}
+  }
+}

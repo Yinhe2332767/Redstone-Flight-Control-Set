@@ -1,0 +1,87 @@
+package com.yinhe233.redstoneflightcontrolset.block_entity;
+
+import com.yinhe233.redstoneflightcontrolset.block.SignalProcessorBlock;
+import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntity {
+    // 缓存当前输出信号
+    protected int outputSignal = 0;
+
+    public SignalProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    // 每游戏刻执行，更新信号
+    public boolean updateOutput() {
+        if (this.level == null || this.level.isClientSide()) return false;
+        super.updateOutput();
+
+        // getSignal(方块坐标, 该方块朝向本方块的方向)
+        int[] signals = getInputs();
+
+        int newOutput = this.processSignal(signals[3], signals[1], signals[2]);
+
+        // 信号变化时通知方块更新红石
+        if (newOutput != this.outputSignal) {
+            this.outputSignal = newOutput;
+            return true; 
+        }
+        return false;
+    }
+
+    public int getOutput(){
+        return this.outputSignal;
+    }
+
+    @Override
+    public int getOutputByDir(Direction dir){
+        if(dir == this.dirs[0]){
+            return this.outputSignal;
+        }
+        return 0;
+    }
+
+    @Override
+    public BlockPos[] getOutputPoses(){
+        return new BlockPos[] {this.neighbors[0]}; 
+    }
+
+    /**
+     * Get signal from back and side then do something to output to front
+     * @param back back RS signal (0~15)
+     * @param left left RS signal (0~15)
+     * @param right right RS signal (0~15)
+     * @return RS signal of this tick (0~15)
+     */
+    public abstract int processSignal(int back, int left, int right);
+
+    @Override
+    public Direction[] getDirs(Direction facing, Direction norm) {
+        Direction nrm = Direction.UP; 
+        if(facing == Direction.UP){
+            nrm = Direction.SOUTH; 
+        }else if(facing == Direction.DOWN){
+            nrm = Direction.NORTH;
+        }
+        return new Direction[] {
+            facing, 
+            DirectionHelper.fakeCross(nrm, facing), 
+            DirectionHelper.fakeCross(facing, nrm), 
+            facing.getOpposite(),
+            nrm, 
+            nrm.getOpposite()
+        };
+    }
+
+    @Override
+    public void updateDirs() {
+        BlockState selfState = this.getBlockState();
+        Direction facing = selfState.getValue(SignalProcessorBlock.FACING);
+        this.dirs = this.getDirs(facing, facing); 
+    }
+}

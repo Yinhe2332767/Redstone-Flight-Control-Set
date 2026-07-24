@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "redstoneflightcontrolset:block/osci_detector", "y": 0},
+    "facing=east":  { "model": "redstoneflightcontrolset:block/osci_detector", "y": 90},
+    "facing=south": { "model": "redstoneflightcontrolset:block/osci_detector", "y": 180},
+    "facing=west":  { "model": "redstoneflightcontrolset:block/osci_detector", "y": 270},
+    "facing=up":  { "model": "redstoneflightcontrolset:block/osci_detector"},
+    "facing=down":  { "model": "redstoneflightcontrolset:block/osci_detector"}
+  }
+}

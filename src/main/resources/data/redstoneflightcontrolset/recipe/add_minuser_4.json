@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:half_add_minuser" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:add_minuser"
+  }
+}

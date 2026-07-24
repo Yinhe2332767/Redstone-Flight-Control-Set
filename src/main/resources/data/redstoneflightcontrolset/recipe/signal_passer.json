@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:paired_input" },
+    { "item": "redstoneflightcontrolset:paired_output" }
+  ],
+  "result": {
+    "count": 4,
+    "id": "redstoneflightcontrolset:signal_passer"
+  }
+}

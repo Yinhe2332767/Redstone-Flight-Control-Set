@@ -1,0 +1,43 @@
+package com.yinhe233.redstoneflightcontrolset.register;
+
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
+import com.yinhe233.redstoneflightcontrolset.menu.*;
+// import com.yinhe233.redstoneflightcontrolset.utils.InfoWrapper;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class MenuRegister {
+    public static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, RedstoneFlightControlSet.MOD_ID);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<AnalogMetMenu>> ANALOG_MET_MENU =
+        MENUS.register("analog_met_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new AnalogMetMenu(containerId, inv, extraData);
+                }
+            )
+        );
+
+    public static final DeferredHolder<MenuType<?>, MenuType<OscillationDetectorMenu>> OSCI_MENU =
+        MENUS.register("osci_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new OscillationDetectorMenu(containerId, inv, extraData);
+                }
+            )
+        );
+
+    public static final DeferredHolder<MenuType<?>, MenuType<PIDerMenu>> PIDER_MENU =
+        MENUS.register("pider_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new PIDerMenu(containerId, inv, extraData);
+                }
+            )
+        );
+}

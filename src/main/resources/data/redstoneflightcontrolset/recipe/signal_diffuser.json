@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:redstone" },
+    "T": { "item": "redstoneflightcontrolset:add_minuser" }
+  },
+  "pattern": [
+    " # ",
+    "#T#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "redstoneflightcontrolset:signal_diffuser"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "facing=north,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 90,
+      "y": 0
+    },
+    "facing=down,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 180,
+      "y": 0
+    },
+    "facing=south,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": -90,
+      "y": 0
+    },
+    "facing=up,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": -90,
+      "y": 0
+    },
+    "facing=east,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 0,
+      "y": 90
+    },
+    "facing=east,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 0,
+      "y": 90
+    },
+    "facing=down,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 180,
+      "y": 90
+    },
+    "facing=up,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": -90,
+      "y": 90
+    },
+    "facing=south,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 0,
+      "y": 180
+    },
+    "facing=south,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 0,
+      "y": 180
+    },
+    "facing=down,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 180,
+      "y": 180
+    },
+    "facing=up,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": -90,
+      "y": 180
+    },
+    "facing=west,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 0,
+      "y": -90
+    },
+    "facing=west,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 0,
+      "y": -90
+    },
+    "facing=east,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder_ne",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=east,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=south,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=south,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=up,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=up,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=west,norm=east": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=west,norm=west": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=north,norm=south": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=north,norm=north": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=down,norm=up": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    },
+    "facing=down,norm=down": {
+      "model": "redstoneflightcontrolset:block/four_adder"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": {
+    "particle": "redstoneflightcontrolset:block/quad_decoder_front",
+    "front": "redstoneflightcontrolset:block/quad_decoder_front",
+    "back": "redstoneflightcontrolset:block/quad_decoder_back",
+    "left": "redstoneflightcontrolset:block/quad_decoder_left",
+    "right": "redstoneflightcontrolset:block/quad_decoder_right",
+    "up": "redstoneflightcontrolset:block/quad_decoder_top",
+    "bottom": "redstoneflightcontrolset:block/quad_decoder_bottom"
+  },
+  "elements": [
+    {
+      "from": [0,0,0],
+      "to": [16,16,16],
+      "faces": {
+        "north": {"texture": "#front"},
+        "south": {"texture": "#back"},
+        "east": {"texture": "#right"},
+        "west": {"texture": "#left"},
+        "up": {"texture": "#up"},
+        "down": {"texture": "#bottom"}
+      }
+    }
+  ]
+}
