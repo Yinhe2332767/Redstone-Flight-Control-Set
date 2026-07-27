@@ -110,6 +110,12 @@ public class ItemRegister {
                         BlockRegister.PAIRED_OUTPUT
                 );
 
+        public static final DeferredItem<BlockItem> QUAD_DECODER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "quad_decoder",
+                        BlockRegister.QUAD_DECODER
+                );
+
         public static final DeferredItem<BlockItem> SIGNAL_DIFFUSER_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "signal_diffuser",
@@ -122,10 +128,34 @@ public class ItemRegister {
                         BlockRegister.SIGNAL_PASSER
                 );
 
-        public static final DeferredItem<BlockItem> QUAD_DECODER_ITEM =
+        public static final DeferredItem<BlockItem> SOUTPUT_ITEM =
                 ITEMS.registerSimpleBlockItem(
-                        "quad_decoder",
-                        BlockRegister.QUAD_DECODER
+                        "soutput",
+                        BlockRegister.SOUTPUT
+                );
+
+        public static final DeferredItem<BlockItem> SOUTPUTV_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "soutputv",
+                        BlockRegister.SOUTPUTV
+                );
+
+        public static final DeferredItem<BlockItem> SPIDER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "spider",
+                        BlockRegister.SPIDER
+                );
+
+        public static final DeferredItem<BlockItem> SQUAD_DECODER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "squad_decoder",
+                        BlockRegister.SQUAD_DECODER
+                );
+
+        public static final DeferredItem<BlockItem> SQUAD_DECODERV_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "squad_decoderv",
+                        BlockRegister.SQUAD_DECODERV
                 );
 
         // 创造标签（自定义创造物品栏，也可以塞进红石栏）

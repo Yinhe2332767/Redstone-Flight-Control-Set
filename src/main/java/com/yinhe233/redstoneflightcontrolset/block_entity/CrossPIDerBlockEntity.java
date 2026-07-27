@@ -1,20 +1,24 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
-import com.yinhe233.redstoneflightcontrolset.utils.SelfCorrectData;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class CrossPIDerBlockEntity extends PIDerBlockEntity{
+    
+
     public CrossPIDerBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.CROSS_PIDER_BE.get(), pos, state);
     }
 
     public CrossPIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){
         super(type, pos, state);
-        this.input = new SelfCorrectData(); 
+    }
+
+    public CrossPIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean ghost){
+        super(type, pos, state, ghost);
     }
 
     @Override //{front, left, right, back, up, down} -> neighbor's, to dir of this {front, back, left, right}

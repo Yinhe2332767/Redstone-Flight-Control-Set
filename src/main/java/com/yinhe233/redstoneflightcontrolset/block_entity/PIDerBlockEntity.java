@@ -29,6 +29,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected boolean rightToggle = true;
     private int savePeriod = 1200; //Every this much ticks enforces a data save
     private int saveCounter = 0; 
+    protected boolean ghostBE = false; 
 
     public PIDerBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.PIDER_BE.get(), pos, state);
@@ -37,6 +38,12 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     public PIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){
         super(type, pos, state);
         this.input = new SelfCorrectData(); 
+    }
+
+    /** Secret constructor for declaring nested PIDerBEs */
+    public PIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean ghost){
+        this(type, pos, state);
+        ghostBE = ghost; 
     }
 
     private double processHelper(double[] arr, double wt, double dc){
@@ -145,7 +152,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
             updated = true; 
             toAct = rightModeNow != 0;
         }
-        if(updated){
+        if(updated && !ghostBE){
             level.setBlock(worldPosition, 
                 level.getBlockState(worldPosition).setValue(PIDerBlock.ACTIVATED, toAct), 
                 3);

@@ -65,6 +65,14 @@
 //         logArr(nm, arrr, false);
 //     }
 
+//     public static void logArr(String nm, short[] arr){
+//         Integer[] arrr = new Integer[arr.length]; 
+//         for (int i=0; i<arr.length; i++){
+//             arrr[i] = (int)arr[i]; 
+//         }
+//         logArr(nm, arrr, false);
+//     }
+
 //     public static void logArr(String nm, double[] arr){
 //         String[] arrr = new String[arr.length]; 
 //         DecimalFormat df = new DecimalFormat("#.00");

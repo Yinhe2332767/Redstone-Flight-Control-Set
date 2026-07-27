@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:squad_decoder" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:squad_decoderv"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:diamond" },
+    "T": { "item": "redstoneflightcontrolset:quad_decoder" },
+    "R": { "item": "minecraft:gold_ingot" },
+    "E": { "item": "minecraft:ender_pearl" }
+  },
+  "pattern": [
+    " T#",
+    "RET",
+    "#R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:squad_decoder"
+  }
+}

@@ -132,6 +132,14 @@ public class BlockEntityRegister {
                         ).build(null)
                 );
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuadDecoderBlockEntity>> QUAD_DECODER_BE =
+                        BLOCK_ENTITIES.register("quad_decoder_be", () ->
+                                BlockEntityType.Builder.of(
+                                        QuadDecoderBlockEntity::new,
+                                        BlockRegister.QUAD_DECODER.get()
+                                ).build(null)
+                        );
+
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignalDiffuserBlockEntity>> SIGNAL_DIFFUSER_BE =
                         BLOCK_ENTITIES.register("signal_diffuser_be", () ->
                                 BlockEntityType.Builder.of(
@@ -148,11 +156,43 @@ public class BlockEntityRegister {
                                 ).build(null)
                         );
         
-        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuadDecoderBlockEntity>> QUAD_DECODER_BE =
-                        BLOCK_ENTITIES.register("quad_decoder_be", () ->
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SOutputBlockEntity>> SOUTPUT_BE =
+                        BLOCK_ENTITIES.register("soutput_be", () ->
                                 BlockEntityType.Builder.of(
-                                        QuadDecoderBlockEntity::new,
-                                        BlockRegister.QUAD_DECODER.get()
+                                        SOutputBlockEntity::new,
+                                        BlockRegister.SOUTPUT.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SOutputVBlockEntity>> SOUTPUTV_BE =
+                        BLOCK_ENTITIES.register("soutputv_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SOutputVBlockEntity::new,
+                                        BlockRegister.SOUTPUTV.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SPIDerBlockEntity>> SPIDER_BE =
+                        BLOCK_ENTITIES.register("spider_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SPIDerBlockEntity::new,
+                                        BlockRegister.SPIDER.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SQuadDecoderBlockEntity>> SQUAD_DECODER_BE =
+                        BLOCK_ENTITIES.register("squad_decoder_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SQuadDecoderBlockEntity::new,
+                                        BlockRegister.SQUAD_DECODER.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SQuadDecoderVBlockEntity>> SQUAD_DECODERV_BE =
+                        BLOCK_ENTITIES.register("squad_decoderv_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SQuadDecoderVBlockEntity::new,
+                                        BlockRegister.SQUAD_DECODERV.get()
                                 ).build(null)
                         );
 }

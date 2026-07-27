@@ -24,6 +24,7 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.PIDER.get()));
                         output.accept(new ItemStack(BlockRegister.CROSS_PIDER.get()));
                         output.accept(new ItemStack(BlockRegister.OSCI_DETECTOR.get()));
+                        output.accept(new ItemStack(BlockRegister.SPIDER.get()));
 
                         output.accept(new ItemStack(BlockRegister.ADD_MINUSER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_ADDER.get()));
@@ -34,6 +35,10 @@ public class CreativeTabRegister {
 
                         output.accept(new ItemStack(BlockRegister.PAIRED_INPUT.get()));
                         output.accept(new ItemStack(BlockRegister.PAIRED_OUTPUT.get()));
+                        output.accept(new ItemStack(BlockRegister.SOUTPUT.get()));
+                        output.accept(new ItemStack(BlockRegister.SOUTPUTV.get()));
+                        output.accept(new ItemStack(BlockRegister.SQUAD_DECODER.get()));
+                        output.accept(new ItemStack(BlockRegister.SQUAD_DECODERV.get()));
                         output.accept(new ItemStack(BlockRegister.COMM_SHIFT_PAIRED_OUTPUT.get()));
                         output.accept(new ItemStack(BlockRegister.DIFF_SHIFT_PAIRED_OUTPUT.get()));
                         output.accept(new ItemStack(BlockRegister.QUAD_DECODER.get()));

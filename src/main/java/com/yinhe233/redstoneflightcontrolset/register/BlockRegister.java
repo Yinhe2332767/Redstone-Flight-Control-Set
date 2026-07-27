@@ -56,12 +56,27 @@ public class BlockRegister {
         public static final DeferredBlock<PairedOutputBlock> PAIRED_OUTPUT =
                 BLOCKS.register("paired_output", () -> new PairedOutputBlock(PairedOutputBlock.BLOCK_PROPERTIES));
 
+        public static final DeferredBlock<QuadDecoderBlock> QUAD_DECODER =
+                BLOCKS.register("quad_decoder", () -> new QuadDecoderBlock(QuadDecoderBlock.BLOCK_PROPERTIES));
+
         public static final DeferredBlock<SignalDiffuserBlock> SIGNAL_DIFFUSER =
                 BLOCKS.register("signal_diffuser", () -> new SignalDiffuserBlock(SignalDiffuserBlock.BLOCK_PROPERTIES));    
         
         public static final DeferredBlock<SignalPasserBlock> SIGNAL_PASSER =
                 BLOCKS.register("signal_passer", () -> new SignalPasserBlock(SignalPasserBlock.BLOCK_PROPERTIES));    
                 
-        public static final DeferredBlock<QuadDecoderBlock> QUAD_DECODER =
-                BLOCKS.register("quad_decoder", () -> new QuadDecoderBlock(QuadDecoderBlock.BLOCK_PROPERTIES));
+        public static final DeferredBlock<SOutputBlock> SOUTPUT =
+                BLOCKS.register("soutput", () -> new SOutputBlock(SOutputBlock.BLOCK_PROPERTIES));    
+        
+        public static final DeferredBlock<SOutputVBlock> SOUTPUTV =
+                BLOCKS.register("soutputv", () -> new SOutputVBlock(SOutputVBlock.BLOCK_PROPERTIES));    
+
+        public static final DeferredBlock<SPIDerBlock> SPIDER =
+                BLOCKS.register("spider", () -> new SPIDerBlock(SPIDerBlock.BLOCK_PROPERTIES));    
+                
+        public static final DeferredBlock<SQuadDecoderBlock> SQUAD_DECODER =
+                BLOCKS.register("squad_decoder", () -> new SQuadDecoderBlock(SQuadDecoderBlock.BLOCK_PROPERTIES));    
+
+        public static final DeferredBlock<SQuadDecoderVBlock> SQUAD_DECODERV =
+                BLOCKS.register("squad_decoderv", () -> new SQuadDecoderVBlock(SQuadDecoderVBlock.BLOCK_PROPERTIES));   
 }
