@@ -1,0 +1,6 @@
+{
+  "selector": "#redstoneflightcontrolset:chips",
+  "properties": {
+    "sable:mass": 0.25
+  }
+}

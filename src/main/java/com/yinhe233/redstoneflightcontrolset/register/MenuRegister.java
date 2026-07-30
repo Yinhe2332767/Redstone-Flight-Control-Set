@@ -2,7 +2,6 @@ package com.yinhe233.redstoneflightcontrolset.register;
 
 import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.menu.*;
-// import com.yinhe233.redstoneflightcontrolset.utils.InfoWrapper;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -28,6 +27,15 @@ public class MenuRegister {
             () -> IMenuTypeExtension.create(
                 (containerId, inv, extraData) -> {
                     return new OscillationDetectorMenu(containerId, inv, extraData);
+                }
+            )
+        );
+
+    public static final DeferredHolder<MenuType<?>, MenuType<HOLCMenu>> HOLC_MENU =
+        MENUS.register("holc_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new HOLCMenu(containerId, inv, extraData);
                 }
             )
         );

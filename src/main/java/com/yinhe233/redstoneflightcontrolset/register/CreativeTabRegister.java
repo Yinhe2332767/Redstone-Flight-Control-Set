@@ -25,6 +25,7 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.CROSS_PIDER.get()));
                         output.accept(new ItemStack(BlockRegister.OSCI_DETECTOR.get()));
                         output.accept(new ItemStack(BlockRegister.SPIDER.get()));
+                        output.accept(new ItemStack(BlockRegister.HOLC.get()));
 
                         output.accept(new ItemStack(BlockRegister.ADD_MINUSER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_ADDER.get()));

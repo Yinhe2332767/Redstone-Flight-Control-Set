@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEntity{
     protected SelfCorrectData input; 
-    protected double[] weights = new double[] {0.7, 0.8, 1.0, 0.2, 0.8}; //w_i, decay_i, w_p, w_d, decay_d
+    protected double[] weights = new double[] {0.5, 0.8, 0.8, 0.4, 0.8}; //w_i, decay_i, w_p, w_d, decay_d
     protected double[] leftFilter = new double[] {1.0, 1.0, 1.0}; //i, p, d filter
     protected double[] rightFilter = new double[] {1.0, 1.0, 1.0}; 
     protected double maxo = 15.0; 
@@ -27,8 +27,8 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected short rightPrevSig = 0; 
     protected boolean leftToggle = true; //Is mode change toggle on rising edge or when has input
     protected boolean rightToggle = true;
-    private int savePeriod = 1200; //Every this much ticks enforces a data save
-    private int saveCounter = 0; 
+    // private int savePeriod = 1200; //Every this much ticks enforces a data save
+    // private int saveCounter = 0; 
     protected boolean ghostBE = false; 
 
     public PIDerBlockEntity(BlockPos pos, BlockState state) {
@@ -152,7 +152,9 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
             updated = true; 
             toAct = rightModeNow != 0;
         }
-        if(updated && !ghostBE){
+        if(updated){
+            updateCaps(); 
+            if(!ghostBE)
             level.setBlock(worldPosition, 
                 level.getBlockState(worldPosition).setValue(PIDerBlock.ACTIVATED, toAct), 
                 3);
@@ -168,16 +170,18 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
             this.input.setDataOnly(this.input.getData()-15);
         }else if(back == 15 && lastData <= -15){
             this.input.setDataOnly(this.input.getData()+15);
+        }else if(leftFilter[0]*rightFilter[0] == 0){
+            this.input.setDataOnly(bf);
         }
         this.input.loadData(bf, 0.05);
     }
 
     private void saving(){
-        this.saveCounter++; 
-        if(this.saveCounter >= this.savePeriod){
-            this.saveCounter = 0;
-            setChanged();
-        }
+        // this.saveCounter++; 
+        // if(this.saveCounter >= this.savePeriod){
+        //     this.saveCounter = 0;
+        //     setChanged();
+        // }
     }
 
     @Override
@@ -231,8 +235,16 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     }
 
     protected void updateCaps(){
-        if(this.weights[3] != 0) this.input.setDerivCap(Math.min(Math.abs(15.0/this.weights[3]),30));
-        if(this.weights[0] != 0) this.input.setIntCap(Math.min(Math.abs(15.0/this.weights[0]),30));
+        if(this.weights[3] == 0 || this.leftFilter[2]*this.rightFilter[2] == 0){
+            this.input.setDerivCap(0.001);
+        }else{
+            this.input.setDerivCap(Math.min(Math.abs(15.0/this.weights[3]),20));
+        }
+        if(this.weights[0] == 0 || this.leftFilter[0]*this.rightFilter[0] == 0){
+            this.input.setIntCap(0.001);
+        }else{
+            this.input.setIntCap(Math.min(Math.abs(15.0/this.weights[0]),20));
+        }
     }
 
     /** {wi, wp, wd, ni, nd, di, dd, dclim, scaler}

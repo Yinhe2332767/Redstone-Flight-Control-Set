@@ -25,11 +25,11 @@ public class OscillationDetectorScreen extends BaseScreen<OscillationDetectorMen
         Consumer<SliderWidget> addDoubleSlider, Consumer<SliderAndInputWidget> addCombined) {
         short[] allData = menu.getData();
         ddz = new SliderWidget(
-            RedstoneFlightControlSet.trans("screen", "osci_ddz"), font, 0, 15, allData[0], 
-            RedstoneFlightControlSet.transr("screen", "osci_ddz_tip"));
+            RedstoneFlightControlSet.trans("screen", "osci.ddz"), font, 0, 15, allData[0], 
+            RedstoneFlightControlSet.transr("screen", "osci.ddz_tip"));
         outpt = new SliderWidget(
-            RedstoneFlightControlSet.trans("screen", "osci_out"), font, 0, 15, allData[1], 
-            RedstoneFlightControlSet.transr("screen", "osci_out_tip"));
+            RedstoneFlightControlSet.trans("screen", "osci.out"), font, 0, 15, allData[1], 
+            RedstoneFlightControlSet.transr("screen", "osci.out_tip"));
         addSlider.accept(ddz);
         addSlider.accept(outpt);
     }

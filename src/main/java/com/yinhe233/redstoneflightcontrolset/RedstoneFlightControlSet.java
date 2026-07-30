@@ -55,6 +55,7 @@ public class RedstoneFlightControlSet {
         event.register(MenuRegister.ANALOG_MET_MENU.get(), AnalogMetScreen::new);
         event.register(MenuRegister.PIDER_MENU.get(), PIDerScreen::new);
         event.register(MenuRegister.OSCI_MENU.get(), OscillationDetectorScreen::new);
+        event.register(MenuRegister.HOLC_MENU.get(), HOLCScreen::new);
     }
 
     private void registerPacket(final RegisterPayloadHandlersEvent event) {  

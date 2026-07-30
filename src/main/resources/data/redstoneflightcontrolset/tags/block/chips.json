@@ -1,0 +1,11 @@
+{
+  "values": [
+    "redstoneflightcontrolset:analog_met",
+    "redstoneflightcontrolset:cross_pider",
+    "redstoneflightcontrolset:holc",
+    "redstoneflightcontrolset:osci_detector",
+    "redstoneflightcontrolset:pider",
+    "redstoneflightcontrolset:pwmer",
+    "redstoneflightcontrolset:spider"
+  ]
+}

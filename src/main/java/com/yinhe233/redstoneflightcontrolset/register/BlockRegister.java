@@ -41,6 +41,9 @@ public class BlockRegister {
         public static final DeferredBlock<HalfMinuserBlock> HALF_MINUSER =
                 BLOCKS.register("half_minuser", () -> new HalfMinuserBlock(HalfMinuserBlock.BLOCK_PROPERTIES));
 
+        public static final DeferredBlock<HOLCBlock> HOLC =
+                BLOCKS.register("holc", () -> new HOLCBlock(HOLCBlock.BLOCK_PROPERTIES));
+
         public static final DeferredBlock<OscillationDetectorBlock> OSCI_DETECTOR =
                 BLOCKS.register("osci_detector", () -> new OscillationDetectorBlock(OscillationDetectorBlock.BLOCK_PROPERTIES));
 

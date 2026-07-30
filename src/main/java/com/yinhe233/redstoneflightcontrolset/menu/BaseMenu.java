@@ -43,11 +43,11 @@ public abstract class BaseMenu<T extends BlockEntity> extends AbstractContainerM
     // }
 
     protected abstract void loadDefaultData(); 
-    // this.data = new int[numYouWant];
+    // this.data = new short[numYouWant];
 
     protected abstract short[] getBEdata(); 
-    /** if(this.blockEntity instanceof AnalogMetBlockEntity be) return be.getAll();
-        return new int[1]; */
+    /** if(this.blockEntity instanceof YourBlockEntity be) return be.getAll();
+        return new short[num]; */
 
     protected abstract boolean isValidBlock(Block b); 
     /** if(b instanceof YourBlock) return true;

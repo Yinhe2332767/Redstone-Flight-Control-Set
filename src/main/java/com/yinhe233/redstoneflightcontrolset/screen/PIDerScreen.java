@@ -27,68 +27,68 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
         short[] allData = menu.getData();
 
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.i"), font, -320, 320, allData[0], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.i_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.i"), font, -320, 320, allData[0], 
+            RedstoneFlightControlSet.transr("screen","pider.i_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.p"), font, -320, 320, allData[1], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.p_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.p"), font, -320, 320, allData[1], 
+            RedstoneFlightControlSet.transr("screen","pider.p_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.d"), font, -320, 320, allData[2],
-            RedstoneFlightControlSet.transr("screen","pider_screen.d_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.d"), font, -320, 320, allData[2],
+            RedstoneFlightControlSet.transr("screen","pider.d_tip")));
         int brkPt = 0; 
         for(SliderWidget sd : local_sliders){
             brkPt++; 
             addSlider.accept(sd);
         }
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.ni"), font, 0, 10, allData[3], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.ni_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.ni"), font, 0, 10, allData[3], 
+            RedstoneFlightControlSet.transr("screen","pider.ni_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.nd"), font, 0, 10, allData[4],
-            RedstoneFlightControlSet.transr("screen","pider_screen.nd_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.nd"), font, 0, 10, allData[4],
+            RedstoneFlightControlSet.transr("screen","pider.nd_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.di"), font, 0, 10, allData[5], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.di_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.di"), font, 0, 10, allData[5], 
+            RedstoneFlightControlSet.transr("screen","pider.di_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.dd"), font, 0, 10, allData[6], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.dd_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.dd"), font, 0, 10, allData[6], 
+            RedstoneFlightControlSet.transr("screen","pider.dd_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.cor"), font, 0, 10, allData[7], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.cor_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.cor"), font, 0, 10, allData[7], 
+            RedstoneFlightControlSet.transr("screen","pider.cor_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.maxo"), font, 0, 15, allData[8], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.maxo_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.maxo"), font, 0, 15, allData[8], 
+            RedstoneFlightControlSet.transr("screen","pider.maxo_tip")));
         
         Component[] modeDoc = new Component[]{
-            RedstoneFlightControlSet.transr("screen", "pider_screen.noact"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.noi"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.nop"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.nod"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.oi"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.op"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.od"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.none")
+            RedstoneFlightControlSet.transr("screen", "pider.noact"),
+            RedstoneFlightControlSet.transr("screen", "pider.noi"),
+            RedstoneFlightControlSet.transr("screen", "pider.nop"),
+            RedstoneFlightControlSet.transr("screen", "pider.nod"),
+            RedstoneFlightControlSet.transr("screen", "pider.oi"),
+            RedstoneFlightControlSet.transr("screen", "pider.op"),
+            RedstoneFlightControlSet.transr("screen", "pider.od"),
+            RedstoneFlightControlSet.transr("screen", "pider.none")
         };
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.left_mode"), font, 0, 7, allData[9], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.left_mode_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.left_mode"), font, 0, 7, allData[9], 
+            RedstoneFlightControlSet.transr("screen","pider.left_mode_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(modeDoc);
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.right_mode"), font, 0, 7, allData[10], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.right_mode_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.right_mode"), font, 0, 7, allData[10], 
+            RedstoneFlightControlSet.transr("screen","pider.right_mode_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(modeDoc);
         
         Component[] toggleDoc = new Component[]{
-            RedstoneFlightControlSet.transr("screen", "pider_screen.act_pres"),
-            RedstoneFlightControlSet.transr("screen", "pider_screen.act_tog")
+            RedstoneFlightControlSet.transr("screen", "pider.act_pres"),
+            RedstoneFlightControlSet.transr("screen", "pider.act_tog")
         };
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.left_tog"), font, 0, 1, allData[11], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.left_tog_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.left_tog"), font, 0, 1, allData[11], 
+            RedstoneFlightControlSet.transr("screen","pider.left_tog_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(toggleDoc);
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider_screen.right_tog"), font, 0, 1, allData[12], 
-            RedstoneFlightControlSet.transr("screen","pider_screen.right_tog_tip")));
+            RedstoneFlightControlSet.trans("screen","pider.right_tog"), font, 0, 1, allData[12], 
+            RedstoneFlightControlSet.transr("screen","pider.right_tog_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(toggleDoc);
         for(int i=brkPt; i<local_sliders.size(); i++){
             addDoubleSlider.accept(local_sliders.get(i));

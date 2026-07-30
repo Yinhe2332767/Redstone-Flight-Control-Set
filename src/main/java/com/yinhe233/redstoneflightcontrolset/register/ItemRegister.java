@@ -80,6 +80,12 @@ public class ItemRegister {
                         BlockRegister.HALF_MINUSER
                 );
 
+        public static final DeferredItem<BlockItem> HOLC_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "holc",
+                        BlockRegister.HOLC
+                );
+
         public static final DeferredItem<BlockItem> OSCI_DETECTOR_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "osci_detector",

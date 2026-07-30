@@ -92,6 +92,14 @@ public class BlockEntityRegister {
                         ).build(null)
                 );
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HOLCBlockEntity>> HOLC_BE =
+                BLOCK_ENTITIES.register("holc_be", () ->
+                        BlockEntityType.Builder.of(
+                                HOLCBlockEntity::new,
+                                BlockRegister.HOLC.get()
+                        ).build(null)
+                );
+
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OscillationDetectorBlockEntity>> OSCI_DETECTOR_BE =
                 BLOCK_ENTITIES.register("osci_detector_be", () ->
                         BlockEntityType.Builder.of(

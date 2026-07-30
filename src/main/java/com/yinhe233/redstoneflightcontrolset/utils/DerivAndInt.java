@@ -10,6 +10,7 @@ public class DerivAndInt {
     short derivLevels; 
     double intCap = 30; // Hard prevention of signal explosion. Scales calculated IDs to corresponding caps
     double derivCap = 40; // In the ideal case, weights should be designed so this is effectively non-existent
+    boolean noIntWhenShrinking = false; //feature reserved for tests
 
     /**
      * Specifies how many level of integrals and derivatives you want
@@ -65,6 +66,10 @@ public class DerivAndInt {
 
     private void updateInts(double newData, double dt){
         if(this.intLevels <= 0) return; 
+        if(noIntWhenShrinking && 
+            MathHelper.sameSign(newData, this.getData()) && 
+            Math.abs(newData) < Math.abs(this.getData())) return; 
+
         double buffer1 = limTo(this.integral(this.allData[this.intLevels-1], newData, dt), intCap);
         double buffer2 = 0;
         for(int i=this.intLevels-1; i>0; i--){

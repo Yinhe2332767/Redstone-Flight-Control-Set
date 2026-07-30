@@ -14,6 +14,10 @@ public class MathHelper {
         T,F,O
     }
 
+    public static boolean sameSign(double a, double b){
+        return (a>0&&b>0) || (a==0&&b==0) || (a<0&&b<0);
+    }
+
     /** Adds a+b but cycles in [min, max)*/
     public static int circularAdd(int a, int b, int min, int max){
         int raw = a+b; 
@@ -67,36 +71,42 @@ public class MathHelper {
         return data>0; 
     }
 
+    private static int compressProcessIdv(int raw, int digits, int i, int extc){
+        boolean neg = raw < 0; 
+        int prs = neg ? ((-raw)&extc) + (1<<digits) : raw&extc; 
+        prs <<= (digits+1)*i; 
+        return prs;
+    }
+
     /** 
-     * Compresses top and btm into one integer by shifting top digits forward. 
-     * Minus sign is encoded by actually shifting one more bit and form 2's complement. 
-     * Therefore, the maximum digits you can shift is 31. 
-     * Note it is ASSUMED that digits can fully store anyone of abs(btm) and abs(top).
+     * Compresses int array into one integer by shifting digits+1 forward. Each int uses digits+1 bits.
+     * Minus sign is encoded by forming 2's complement at n*(digits+1) bit. 
+     * Encodes lower-bits to higher-bits. 
+     * Note it is ASSUMED that digits can fully store anyone of abs(btm) and abs(top). This is NOT checked and overflow bits will simply be discarded.
      * */
-    public static int compressInt(int top, int btm, int digits){
-        if(!digitsErrorLogged && (digits <= 0 || digits > 31)){
+    public static int compressInt(int[] raw, int digits){
+        if(!digitsErrorLogged && (digits <= 0 || digits > 32/raw.length)){
             RedstoneFlightControlSet.LOGGER.error(
-                "compressInt ERROR: The assigned digits is NOT supported and will likely generate unwanted results! Inputs: {}, {}, {}",
-                top,btm,digits);
+                "compressInt ERROR: The assigned digits is NOT supported and will likely generate unwanted results! Inputs: Array of {} numbers, {}",
+                raw.length,digits);
             Exception e = new RuntimeException(); 
             e.printStackTrace();
             digitsErrorLogged = true; 
         }
         int b111 = (1<<digits) - 1; 
-        boolean topNeg = top < 0; 
-        boolean btmNeg = btm < 0;
-        int pa = topNeg ? -top&b111 : top&b111; 
-        int pb = btmNeg ? -btm&b111 : btm&b111; 
-        pa <<= digits+1; 
-        int rst = pa+pb; 
-        rst += topNeg ? 1 << (2*digits+1) : 0;
-        rst += btmNeg ? 1 << digits : 0;
+        int rst = 0; 
+        for(int i=0; i<raw.length; i++){
+            rst += compressProcessIdv(raw[i], digits, i, b111);
+        }
         return rst; 
     }
 
+    /** 2 args shortcut */
+    public static int compressInt(int top, int btm, int digits){ return compressInt(new int[] {top, btm}, digits);} 
+
     /** The reverse operation of compressInt. Shares the same assumptions. Returns {top, btm}*/
-    public static int[] uncompressInt(int compressed, int digits){
-        if(!digitsErrorLogged && (digits <= 0 || digits > 31)){
+    public static int[] uncompressInt(int compressed, int digits, int expectedInts){
+        if(!digitsErrorLogged && (digits <= 0 || digits > 32/expectedInts)){
             RedstoneFlightControlSet.LOGGER.error(
                 "uncompressInt ERROR: The assigned digits is NOT supported and will likely generate unwanted results! Inputs: {}, {}",
                 compressed,digits);
@@ -105,14 +115,18 @@ public class MathHelper {
             digitsErrorLogged = true; 
         }
         int b111 = (1<<digits) - 1; 
-        int[] rst = new int[2]; 
+        int bn = 1<<digits; 
+        int[] rst = new int[expectedInts]; 
+        int bf = compressed;
 
-        rst[0] = compressed&(b111<<(digits+1));
-        rst[0] >>= digits+1; 
-        if ((compressed & (1 << (2*digits+1))) > 0) rst[0] *= -1; 
-        rst[1] = compressed&b111;
-        if ((compressed & (1 << digits)) > 0) rst[1] *= -1;
+        for(int i=0; i<expectedInts; i++){
+            rst[i] = (bf&bn)>0 ? -(bf&b111) : bf&b111; 
+            bf >>= digits+1;
+        }
         return rst; 
     }
+
+    /** 2 args shortcut */
+    public static int[] uncompressInt(int compressed, int digits){return uncompressInt(compressed, digits, 2);} 
 
 }
