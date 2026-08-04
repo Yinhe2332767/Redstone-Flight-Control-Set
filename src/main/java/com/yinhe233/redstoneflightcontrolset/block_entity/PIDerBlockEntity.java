@@ -16,6 +16,8 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected double[] weights = new double[] {0.5, 0.8, 0.8, 0.4, 0.8}; //w_i, decay_i, w_p, w_d, decay_d
     protected double[] leftFilter = new double[] {1.0, 1.0, 1.0}; //i, p, d filter
     protected double[] rightFilter = new double[] {1.0, 1.0, 1.0}; 
+    protected int shifter = 0; 
+    protected int lastShifter = 0; 
     protected double maxo = 15.0; 
     protected final double PACKAGE_SCALER = 10; 
     protected final double W_PACKAGE_SCALER = 100; 
@@ -30,6 +32,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     // private int savePeriod = 1200; //Every this much ticks enforces a data save
     // private int saveCounter = 0; 
     protected boolean ghostBE = false; 
+    private int bf = 0;
 
     public PIDerBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.PIDER_BE.get(), pos, state);
@@ -102,6 +105,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
 
     protected void updateMode(int prevMode, int intoMode, double[] filter){
         if(prevMode == intoMode) return; 
+        if(prevMode == 8) shifter=0;
         exitMode(prevMode, filter);
         enterMode(intoMode, filter);
     }
@@ -113,7 +117,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
                     updateMode(liveMode, 0, filter);
                     return 0;
                 }else{
-                    updateMode(liveMode, tarMode, filter);
+                    updateMode(liveMode, tarMode, filter); 
                     return tarMode; 
                 }
             }
@@ -133,55 +137,86 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         return liveMode;
     }
 
+    protected int[] getShift(int newSig, int prevSig, int liveMode, int tarMode, int nowShift, boolean isToggle){
+        if(isToggle){ //@toggle, read-clear
+            if(newSig > 0 && prevSig <= 0){
+                if(liveMode == tarMode){
+                    return new int[] {0, 0};
+                }else{
+                    return new int[] {bf, 8}; 
+                }
+            }
+        }else{ //@pressed, read at release (falling edge)
+            if(newSig <= 0){
+                return new int[] {bf, 8};
+            }
+        }
+        return new int[] {nowShift, liveMode}; 
+    }
+
     protected boolean toggled(int a, int b){
         return (a <= 0 && b > 0) || (a > 0 && b <= 0); 
+    }
+
+    private void updateBlk(boolean toAct){
+        if(!ghostBE)
+            level.setBlock(worldPosition, 
+                level.getBlockState(worldPosition).setValue(PIDerBlock.ACTIVATED, toAct), 
+                3);
     }
 
     protected void onSideSigChanged(int left, int right){
         boolean updated = false; 
         boolean toAct = false; 
+        lastShifter = shifter; 
         if(toggled(left, leftPrevSig) || (leftModeNow != 0 && leftMode != leftModeNow)){
-            leftModeNow = singleSigChange(left, leftPrevSig, leftModeNow, leftMode, leftToggle, leftFilter);
+            if(leftMode == 8){
+                int[] bff = getShift(left, leftPrevSig, leftModeNow, leftMode, shifter, leftToggle);
+                shifter = bff[0]; 
+                leftModeNow = (short)bff[1];
+                modeEEHelper(8, 1, leftFilter);
+            }else{
+                leftModeNow = singleSigChange(left, leftPrevSig, leftModeNow, leftMode, leftToggle, leftFilter);
+            }
             leftPrevSig = (short)left; 
             updated = true; 
             toAct = leftModeNow != 0;
         }
         if(toggled(right, rightPrevSig) || (rightModeNow != 0 && rightMode != rightModeNow)){
-            rightModeNow = singleSigChange(right, rightPrevSig, rightModeNow, rightMode, rightToggle, rightFilter);
+            if(rightMode == 8){
+                int[] bff = getShift(right, rightPrevSig, rightModeNow, rightMode, shifter, rightToggle);
+                shifter = bff[0]; 
+                rightModeNow = (short)bff[1];
+                modeEEHelper(8, 1, leftFilter);
+            }else{
+                rightModeNow = singleSigChange(right, rightPrevSig, rightModeNow, rightMode, rightToggle, rightFilter);
+            }
             rightPrevSig = (short)right; 
             updated = true; 
             toAct = rightModeNow != 0;
         }
         if(updated){
             updateCaps(); 
-            if(!ghostBE)
-            level.setBlock(worldPosition, 
-                level.getBlockState(worldPosition).setValue(PIDerBlock.ACTIVATED, toAct), 
-                3);
+            updateBlk(toAct);
         }
     }
 
     protected void processInput(int back, int left, int right){
         // Process input signal based on mode setting
-        int bf = back; 
-        onSideSigChanged(left, right);
         int lastData = (int)(this.input.getData()+0.5);
-        if(back == -15 && lastData >= 15){ //Handle cycling data (e.g. tilt angle)
-            this.input.setDataOnly(this.input.getData()-15);
-        }else if(back == 15 && lastData <= -15){
-            this.input.setDataOnly(this.input.getData()+15);
-        }else if(leftFilter[0]*rightFilter[0] == 0){
-            this.input.setDataOnly(bf);
+        if(back == -15 && lastData+shifter >= 15){ //Handle cycling data (e.g. tilt angle)
+            this.input.setDataOnly(this.input.getData()-30); //should be 30 not 15 ???
+        }else if(back == 15 && lastData+shifter <= -15){
+            this.input.setDataOnly(this.input.getData()+30);
         }
-        this.input.loadData(bf, 0.05);
-    }
 
-    private void saving(){
-        // this.saveCounter++; 
-        // if(this.saveCounter >= this.savePeriod){
-        //     this.saveCounter = 0;
-        //     setChanged();
-        // }
+        onSideSigChanged(left, right);
+        bf = back - shifter; 
+        if(shifter != lastShifter){
+            this.input.setDataOnly(this.input.getData() + (shifter - lastShifter));
+        }
+
+        this.input.loadData(bf, 0.05);
     }
 
     @Override
@@ -194,7 +229,6 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         tar += processHelper(ints, this.weights[0], this.weights[1])*leftFilter[0]*rightFilter[0]; 
         tar += processHelper(derivs, this.weights[3], this.weights[4])*leftFilter[2]*rightFilter[2];
         tar = Math.clamp(tar, -maxo, maxo);
-        saving();
         return this.output.setAndGetOut(tar);
     }
 
@@ -213,6 +247,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         tag.putShort("pid_right_now", rightModeNow);
         tag.putBoolean("pid_left_tog", leftToggle);
         tag.putBoolean("pid_right_tog", rightToggle);
+        tag.putShort("pid_shift", (short)shifter);
     }
 
     @Override
@@ -230,6 +265,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         this.rightModeNow = tag.getShort("pid_right_now");
         this.leftToggle = tag.getBoolean("pid_left_tog"); 
         this.rightToggle = tag.getBoolean("pid_right_tog");
+        this.shifter = tag.getShort("pid_shift");
         enterMode(leftModeNow, leftFilter);
         enterMode(rightModeNow, rightFilter);
     }
@@ -265,6 +301,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         this.rightMode = data[10]; 
         this.leftToggle = MathHelper.unpackFromShort(data[11]); 
         this.rightToggle = MathHelper.unpackFromShort(data[12]); 
+        if(leftMode == 0 && rightMode == 0) resetModes();
         updateCaps(); 
         sendBlockUpdated();
     }
@@ -286,5 +323,18 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
             MathHelper.packageIntoShort(this.leftToggle),
             MathHelper.packageIntoShort(this.rightToggle)
         };
+    }
+
+    private void resetModes(){
+        shifter = 0; 
+        lastShifter = 0; 
+        leftMode = 0; 
+        rightMode = 0; 
+        leftModeNow = 0; 
+        rightModeNow = 0;
+        leftPrevSig = 0;
+        rightPrevSig = 0; 
+        bf = 0;
+        updateBlk(false);
     }
 }

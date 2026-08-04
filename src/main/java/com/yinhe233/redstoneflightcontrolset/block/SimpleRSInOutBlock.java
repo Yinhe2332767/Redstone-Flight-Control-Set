@@ -70,7 +70,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
         return DirectionHelper.in6Dirs(direction);
     }
 
-    // 周边方块红石变化时立即响应，消除1刻延迟
+    // Removed that random 1 tick delay?
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
@@ -81,7 +81,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
             level.destroyBlock(pos, true);
             return;
         }
-        level.scheduleTick(pos, this, 1); 
+        level.scheduleTick(pos, this, 0); 
     }
 
     @Override

@@ -5,6 +5,8 @@ import java.util.function.Consumer;
 
 import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.menu.HOLCMenu;
+import com.yinhe233.redstoneflightcontrolset.utils.widget.InputWidget;
+import com.yinhe233.redstoneflightcontrolset.utils.widget.SliderAndInputWidget;
 import com.yinhe233.redstoneflightcontrolset.utils.widget.SliderWidget;
 
 import net.minecraft.network.chat.Component;
@@ -19,7 +21,8 @@ public class HOLCScreen extends BaseScreen<HOLCMenu>{
     }
 
     @Override
-    protected void buildWidgets(Consumer addInput, Consumer addSlider, Consumer addDoubleSlider, Consumer addCombined) {
+    protected void buildWidgets(Consumer<InputWidget> addInput, Consumer<SliderWidget> addSlider, 
+        Consumer<SliderWidget> addDoubleSlider, Consumer<SliderAndInputWidget> addCombined) {
         short[] allData = menu.getData();
         local_sliders.add(new SliderWidget(
             RedstoneFlightControlSet.trans("screen", "rs_output"), font, 0, 15, allData[0], 

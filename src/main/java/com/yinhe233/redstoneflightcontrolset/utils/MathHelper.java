@@ -128,5 +128,4 @@ public class MathHelper {
 
     /** 2 args shortcut */
     public static int[] uncompressInt(int compressed, int digits){return uncompressInt(compressed, digits, 2);} 
-
 }

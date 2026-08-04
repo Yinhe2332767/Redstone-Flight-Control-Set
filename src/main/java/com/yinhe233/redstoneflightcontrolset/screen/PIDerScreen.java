@@ -67,14 +67,15 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
             RedstoneFlightControlSet.transr("screen", "pider.oi"),
             RedstoneFlightControlSet.transr("screen", "pider.op"),
             RedstoneFlightControlSet.transr("screen", "pider.od"),
-            RedstoneFlightControlSet.transr("screen", "pider.none")
+            RedstoneFlightControlSet.transr("screen", "pider.none"),
+            RedstoneFlightControlSet.transr("screen", "pider.setshift")
         };
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider.left_mode"), font, 0, 7, allData[9], 
+            RedstoneFlightControlSet.trans("screen","pider.left_mode"), font, 0, modeDoc.length-1, allData[9], 
             RedstoneFlightControlSet.transr("screen","pider.left_mode_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(modeDoc);
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider.right_mode"), font, 0, 7, allData[10], 
+            RedstoneFlightControlSet.trans("screen","pider.right_mode"), font, 0, modeDoc.length-1, allData[10], 
             RedstoneFlightControlSet.transr("screen","pider.right_mode_tip")));
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(modeDoc);
         

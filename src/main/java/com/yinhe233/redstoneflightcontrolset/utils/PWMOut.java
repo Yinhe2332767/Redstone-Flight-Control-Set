@@ -49,4 +49,8 @@ public class PWMOut {
     public double getLogger(){
         return this.logger;
     }
+
+    public void clearLogger(){
+        this.logger = 0;
+    }
 }
