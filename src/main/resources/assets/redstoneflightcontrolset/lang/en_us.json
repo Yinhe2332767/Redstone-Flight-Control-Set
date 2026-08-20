@@ -86,7 +86,7 @@
   "screen.redstoneflightcontrolset.pider.right_tog_tip": "Select how to activate the right mode. \nIn set shift mode, press means set input shift to current reading on falling edge (release), and toggle would cycle between use current reading as shift and clear to 0 shift (i.e. double press in toggle = single press in press).",
   "screen.redstoneflightcontrolset.siner.shift_tip": "If your helicopter's tilting to a different angle then you expect, try changing this. No idea which direction just try.",
   "screen.redstoneflightcontrolset.siner.otherway_tip": "If your helicopter'll do barrel rolls on it self, set to reverse.\nIn the code, the default blade rotation is CCW (view from above), and the default block direction is towards back of craft (i.e. the little helicopter should match).",
-  "screen.redstoneflightcontrolset.holc.invert_tip": "Wether it'll be high-open-low-close or high-close-low-open.",
+  "screen.redstoneflightcontrolset.holc.invert_tip": "Whether it'll be high-open-low-close or high-close-low-open.",
   "screen.redstoneflightcontrolset.holc.low_tip": "If back input < this value, will turn on.",
   "screen.redstoneflightcontrolset.holc.high_tip": "If back input >= this value, will turn off.",
 
