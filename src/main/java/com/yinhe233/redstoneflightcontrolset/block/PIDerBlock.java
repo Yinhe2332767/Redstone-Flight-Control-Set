@@ -10,14 +10,10 @@ import com.yinhe233.redstoneflightcontrolset.menu.PIDerMenu;
 import com.yinhe233.redstoneflightcontrolset.register.ItemRegister;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 
 public class PIDerBlock extends PWMerBlock implements MenuedBlock{
     public PIDerBlock(Properties props) {
@@ -25,24 +21,11 @@ public class PIDerBlock extends PWMerBlock implements MenuedBlock{
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof PIDerBlockEntity abe) {
-                player.openMenu(
-                    new SimpleMenuProvider(
-                        (id, inv, p) -> new PIDerMenu(id, inv, abe),
-                        RedstoneFlightControlSet.transr("block","pider")
-                    ), 
-                    buf -> {
-                        buf.writeBlockPos(pos);
-                    }
-                );
-                return InteractionResult.CONSUME;
-            }
-        }
-        return InteractionResult.PASS;
+    protected SimpleMenuProvider getMenu(BlockEntity be){
+        return new SimpleMenuProvider(
+                        (id, inv, p) -> new PIDerMenu(id, inv, be),
+                        RedstoneFlightControlSet.transr("block", "pider")
+                    );
     }
 
     @Override

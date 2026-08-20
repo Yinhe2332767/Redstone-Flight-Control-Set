@@ -11,16 +11,12 @@ import com.yinhe233.redstoneflightcontrolset.register.ItemRegister;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
-import net.minecraft.world.phys.BlockHitResult;
 
 public class OscillationDetectorBlock extends SignalProcessorBlock{
 
@@ -29,24 +25,11 @@ public class OscillationDetectorBlock extends SignalProcessorBlock{
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof OscillationDetectorBlockEntity abe) {
-                player.openMenu(
-                    new SimpleMenuProvider(
-                        (id, inv, p) -> new OscillationDetectorMenu(id, inv, abe),
+    protected SimpleMenuProvider getMenu(BlockEntity be){
+        return new SimpleMenuProvider(
+                        (id, inv, p) -> new OscillationDetectorMenu(id, inv, be),
                         RedstoneFlightControlSet.transr("block", "osci_detector")
-                    ), 
-                    buf -> {
-                        buf.writeBlockPos(pos);
-                    }
-                );
-                return InteractionResult.CONSUME;
-            }
-        }
-        return InteractionResult.PASS;
+                    );
     }
 
     @Override

@@ -20,6 +20,11 @@ public class AnalogMetBlockEntity extends SignalProcessorBlockEntity implements 
     }
 
     @Override
+    public boolean updateOutput(long tickTime){ //dummy return to fit in the structure. 
+        return updateOutputRaw(tickTime); 
+    }
+
+    @Override
     public void setAll(short[] data) {
         if(data == null || data.length < 1) return; 
         if (this.outputSignal == data[0]) return;
@@ -30,11 +35,6 @@ public class AnalogMetBlockEntity extends SignalProcessorBlockEntity implements 
     @Override
     public short[] getAll() {
         return new short[] {(short)outputSignal};
-    }
-
-    @Override
-    public boolean updateOutput(){ //Passive update upon setAll(). updateOutput simply set to dummy to fit-in the structure
-        return true; 
     }
 
     @Override

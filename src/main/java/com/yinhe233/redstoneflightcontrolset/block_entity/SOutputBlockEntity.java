@@ -18,16 +18,17 @@ public class SOutputBlockEntity extends PairedOutputBlockEntity{
 
     @Override //up-w, left-d, right-a, down-s
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {
-        int[] sigs = MathHelper.uncompressInt(back, 4);
+        int[] sigs = MathHelper.uncompressInt(back, 4, 3);
         int sigWS = sigs[0]; 
         int sigAD = sigs[1]; 
+        int sigCm = sigs[2];
         return new int[] { //Being java, rewriting instead of adding arraies is slightly more efficient
             0, 
-            -sigAD, 
-            sigAD, 
+            Math.clamp(-sigAD + sigCm, -15, 15), 
+            Math.clamp(sigAD + sigCm, -15, 15), 
             0, 
-            sigWS, 
-            -sigWS
+            Math.clamp(sigWS + sigCm, -15, 15), 
+            Math.clamp(-sigWS + sigCm, -15, 15)
         };
     }
 }

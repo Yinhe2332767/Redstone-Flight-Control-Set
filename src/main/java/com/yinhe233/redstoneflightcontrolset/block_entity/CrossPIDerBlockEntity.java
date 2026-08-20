@@ -1,6 +1,7 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
+// import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,9 +34,8 @@ public class CrossPIDerBlockEntity extends PIDerBlockEntity{
     }
 
     @Override 
-    public boolean updateOutput() {
-        if (this.level == null || this.level.isClientSide()) return false;
-        forceUpdateAdd();
+    public boolean updateOutput(long tickTime) {
+        if(!updateOutputRaw(tickTime)) return false;
 
         int[] signals = getInputs();
 
@@ -44,6 +44,8 @@ public class CrossPIDerBlockEntity extends PIDerBlockEntity{
         // 信号变化时通知方块更新红石
         if (newOutput != this.outputSignal) {
             this.outputSignal = newOutput;
+            enforce0tUpdate(tickTime);
+            sendBlockUpdated(); 
             return true; 
         }
         return false;

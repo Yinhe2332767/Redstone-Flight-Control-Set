@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:redstone" },
+    "I": { "item": "minecraft:iron_ingot"},
+    "T": { "item": "redstoneflightcontrolset:soutput" },
+    "R": { "item": "minecraft:gold_ingot" },
+    "D": { "item": "minecraft:diamond"},
+    "S": { "item": "minecraft:smooth_stone"}
+  },
+  "pattern": [
+    "D#D",
+    "ITI",
+    "RSR"
+  ],
+  "result": {
+    "count": 2,
+    "id": "redstoneflightcontrolset:siner_out"
+  }
+}

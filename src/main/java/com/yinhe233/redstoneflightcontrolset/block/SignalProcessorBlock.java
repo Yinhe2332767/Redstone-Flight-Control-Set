@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -44,11 +43,11 @@ public abstract class SignalProcessorBlock extends SimpleRSInOutBlock {
         return DirectionHelper.onXZ(direction);
     }
 
-    @Override
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        BlockPos below = pos.below();
-        return level.getBlockState(below).isFaceSturdy(level, pos, Direction.UP);
-    }
+    // @Override //Life is hard no need to make it harder
+    // public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    //     BlockPos below = pos.below();
+    //     return level.getBlockState(below).isFaceSturdy(level, pos, Direction.UP);
+    // }
 
     // 放置时根据玩家朝向设置方向
     @Override

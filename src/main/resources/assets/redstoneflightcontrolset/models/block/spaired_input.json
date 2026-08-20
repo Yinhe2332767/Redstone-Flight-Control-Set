@@ -1,0 +1,27 @@
+{
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": {
+    "particle": "redstoneflightcontrolset:block/spaired_input_bottom",
+    "front": "redstoneflightcontrolset:block/sad_out",
+    "back": "redstoneflightcontrolset:block/sad_in",
+    "left": "redstoneflightcontrolset:block/spaired_input_left",
+    "right": "redstoneflightcontrolset:block/spaired_input_right",
+    "up": "redstoneflightcontrolset:block/spaired_input_top",
+    "bottom": "redstoneflightcontrolset:block/spaired_input_bottom"
+  },
+  "elements": [
+    {
+      "from": [0,0,0],
+      "to": [16,16,16],
+      "faces": {
+        "north": {"texture": "#front"},
+        "south": {"texture": "#back"},
+        "east": {"texture": "#right"},
+        "west": {"texture": "#left"},
+        "up": {"texture": "#up"},
+        "down": {"texture": "#bottom"}
+      }
+    }
+  ]
+}

@@ -17,9 +17,9 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
     }
 
     // 每游戏刻执行，更新信号
-    public boolean updateOutput() {
-        if (this.level == null || this.level.isClientSide()) return false;
-        super.updateOutput();
+    @Override
+    public boolean updateOutput(long tickTime) {
+        if(!super.updateOutput(tickTime)) return false;
 
         // getSignal(方块坐标, 该方块朝向本方块的方向)
         int[] signals = getInputs();
@@ -29,6 +29,8 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
         // 信号变化时通知方块更新红石
         if (newOutput != this.outputSignal) {
             this.outputSignal = newOutput;
+            enforce0tUpdate(tickTime);
+            sendBlockUpdated();
             return true; 
         }
         return false;

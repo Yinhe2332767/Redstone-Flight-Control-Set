@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:redstone" },
+    "S": { "item": "minecraft:smooth_stone_slab" },
+    "D": { "item": "minecraft:diamond" },
+    "U": { "item": "redstoneflightcontrolset:scommon_input" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "R": { "item": "minecraft:redstone_torch" }
+  },
+  "pattern": [
+    "D#D",
+    "USS",
+    "RGR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:siner"
+  }
+}

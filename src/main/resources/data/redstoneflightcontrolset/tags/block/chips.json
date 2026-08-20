@@ -6,6 +6,8 @@
     "redstoneflightcontrolset:osci_detector",
     "redstoneflightcontrolset:pider",
     "redstoneflightcontrolset:pwmer",
-    "redstoneflightcontrolset:spider"
+    "redstoneflightcontrolset:spider",
+    "redstoneflightcontrolset:siner",
+    "redstoneflightcontrolset:siner_mirrored"
   ]
 }

@@ -26,7 +26,9 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.OSCI_DETECTOR.get()));
                         output.accept(new ItemStack(BlockRegister.SPIDER.get()));
                         output.accept(new ItemStack(BlockRegister.HOLC.get()));
-
+                        output.accept(new ItemStack(BlockRegister.SINER.get())); 
+                        output.accept(new ItemStack(BlockRegister.SINER_MIRRORED.get())); 
+                        
                         output.accept(new ItemStack(BlockRegister.ADD_MINUSER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_ADDER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_MINUSER.get()));
@@ -36,6 +38,8 @@ public class CreativeTabRegister {
 
                         output.accept(new ItemStack(BlockRegister.PAIRED_INPUT.get()));
                         output.accept(new ItemStack(BlockRegister.PAIRED_OUTPUT.get()));
+                        output.accept(new ItemStack(BlockRegister.SPAIRED_INPUT.get()));
+                        output.accept(new ItemStack(BlockRegister.SCOMMON_INPUT.get()));
                         output.accept(new ItemStack(BlockRegister.SOUTPUT.get()));
                         output.accept(new ItemStack(BlockRegister.SOUTPUTV.get()));
                         output.accept(new ItemStack(BlockRegister.SQUAD_DECODER.get()));
@@ -43,6 +47,7 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.COMM_SHIFT_PAIRED_OUTPUT.get()));
                         output.accept(new ItemStack(BlockRegister.DIFF_SHIFT_PAIRED_OUTPUT.get()));
                         output.accept(new ItemStack(BlockRegister.QUAD_DECODER.get()));
+                        output.accept(new ItemStack(BlockRegister.SINER_OUT.get())); 
 
                         output.accept(new ItemStack(BlockRegister.SIGNAL_DIFFUSER.get()));
                         output.accept(new ItemStack(BlockRegister.SIGNAL_PASSER.get()));

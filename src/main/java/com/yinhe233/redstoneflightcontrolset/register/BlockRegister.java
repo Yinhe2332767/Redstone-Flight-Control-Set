@@ -68,11 +68,26 @@ public class BlockRegister {
         public static final DeferredBlock<SignalPasserBlock> SIGNAL_PASSER =
                 BLOCKS.register("signal_passer", () -> new SignalPasserBlock(SignalPasserBlock.BLOCK_PROPERTIES));    
                 
+        public static final DeferredBlock<SinerBlock> SINER =
+                BLOCKS.register("siner", () -> new SinerBlock(SinerBlock.BLOCK_PROPERTIES));    
+
+        public static final DeferredBlock<SinerMirroredBlock> SINER_MIRRORED =
+                BLOCKS.register("siner_mirrored", () -> new SinerMirroredBlock(SinerMirroredBlock.BLOCK_PROPERTIES));    
+
+        public static final DeferredBlock<SinerOutBlock> SINER_OUT =
+                BLOCKS.register("siner_out", () -> new SinerOutBlock(SinerOutBlock.BLOCK_PROPERTIES));    
+
         public static final DeferredBlock<SOutputBlock> SOUTPUT =
                 BLOCKS.register("soutput", () -> new SOutputBlock(SOutputBlock.BLOCK_PROPERTIES));    
         
         public static final DeferredBlock<SOutputVBlock> SOUTPUTV =
                 BLOCKS.register("soutputv", () -> new SOutputVBlock(SOutputVBlock.BLOCK_PROPERTIES));    
+
+        public static final DeferredBlock<SPairedInputBlock> SPAIRED_INPUT =
+                BLOCKS.register("spaired_input", () -> new SPairedInputBlock(SPairedInputBlock.BLOCK_PROPERTIES)); 
+                
+        public static final DeferredBlock<SCommonInputBlock> SCOMMON_INPUT =
+                BLOCKS.register("scommon_input", () -> new SCommonInputBlock(SCommonInputBlock.BLOCK_PROPERTIES));
 
         public static final DeferredBlock<SPIDerBlock> SPIDER =
                 BLOCKS.register("spider", () -> new SPIDerBlock(SPIDerBlock.BLOCK_PROPERTIES));    

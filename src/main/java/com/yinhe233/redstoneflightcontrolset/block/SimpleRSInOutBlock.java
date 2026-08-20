@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.yinhe233.redstoneflightcontrolset.block_entity.SimpleRSInOutBlockEntity;
 import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
-// import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,11 +12,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -36,8 +37,31 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
         super(props);
     }
 
+    protected SimpleMenuProvider getMenu(BlockEntity be){
+        return null; 
+        // return new SimpleMenuProvider(
+                    //     (id, inv, p) -> new YourMenu(id, inv, abe),
+                    //     RedstoneFlightControlSet.transr("block", "your_block")
+                    // )
+    }
+
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
+            BlockEntity be = level.getBlockEntity(pos);
+            if (be instanceof SimpleRSInOutBlockEntity abe) {
+                SimpleMenuProvider smp = getMenu(abe); 
+                if(smp == null) return InteractionResult.PASS;
+                player.openMenu(
+                    smp, 
+                    buf -> {
+                        buf.writeBlockPos(pos);
+                    }
+                );
+                return InteractionResult.CONSUME;
+            }
+        }
         return InteractionResult.PASS;
     }
 
@@ -60,6 +84,9 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
+    @Override //Life is hard no need to make it harder
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {return true;}
+
     // 标记可输出红石
     @Override
     public boolean isSignalSource(BlockState state) {
@@ -70,7 +97,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
         return DirectionHelper.in6Dirs(direction);
     }
 
-    // Removed that random 1 tick delay?
+    // Removed that random 1 tick delay
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
@@ -81,7 +108,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
             level.destroyBlock(pos, true);
             return;
         }
-        level.scheduleTick(pos, this, 0); 
+        level.scheduleTick(pos, this, 0);
     }
 
     @Override
@@ -108,13 +135,12 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource) { 
         if (!(level.getBlockEntity(pos) instanceof SimpleRSInOutBlockEntity be)) return;
-        boolean signalChanged = be.updateOutput();
+        boolean signalChanged = be.updateOutput(level.getGameTime());
         if (signalChanged) { 
-            // debugerFc.ppl("ticking", be.getOutputPoses());
-            level.updateNeighborsAt(pos, this);
             level.updateNeighbourForOutputSignal(pos, this);
+            level.updateNeighborsAt(pos, this);
         }
     }
 

@@ -1,0 +1,27 @@
+{
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": {
+    "particle": "redstoneflightcontrolset:block/siner_out_top",
+    "front": "redstoneflightcontrolset:block/siner_out_front",
+    "back": "redstoneflightcontrolset:block/siner_out_back",
+    "left": "redstoneflightcontrolset:block/siner_out_left",
+    "right": "redstoneflightcontrolset:block/siner_out_right",
+    "up": "redstoneflightcontrolset:block/siner_out_top",
+    "bottom": "redstoneflightcontrolset:block/siner_out_bottom"
+  },
+  "elements": [
+    {
+      "from": [0,0,0],
+      "to": [16,16,16],
+      "faces": {
+        "north": {"texture": "#front"},
+        "south": {"texture": "#back"},
+        "east": {"texture": "#right"},
+        "west": {"texture": "#left"},
+        "up": {"texture": "#up"},
+        "down": {"texture": "#bottom"}
+      }
+    }
+  ]
+}

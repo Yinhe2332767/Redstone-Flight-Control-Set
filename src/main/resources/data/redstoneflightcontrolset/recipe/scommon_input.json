@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:spaired_input" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:scommon_input"
+  }
+}

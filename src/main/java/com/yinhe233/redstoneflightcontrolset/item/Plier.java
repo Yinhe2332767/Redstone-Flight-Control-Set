@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.FurnaceBlock;
 import net.minecraft.world.level.block.GrindstoneBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.JukeboxBlock;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LightningRodBlock;
 import net.minecraft.world.level.block.LoomBlock;
 import net.minecraft.world.level.block.ObserverBlock;
@@ -102,6 +103,7 @@ public class Plier extends Item{ // A wrench, that's it.
         if (block instanceof ShulkerBoxBlock) return true; 
         if (block instanceof EnchantingTableBlock) return true; 
         if (block instanceof CartographyTableBlock) return true; 
+        if (block instanceof LanternBlock) return true;
         return false;
     }
 

@@ -35,6 +35,9 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
         local_sliders.add(new SliderWidget(
             RedstoneFlightControlSet.trans("screen","pider.d"), font, -320, 320, allData[2],
             RedstoneFlightControlSet.transr("screen","pider.d_tip")));
+        local_sliders.add(new SliderWidget(
+            RedstoneFlightControlSet.trans("screen","pider.i_speed"), font, 0, 200, allData[0], 
+            RedstoneFlightControlSet.transr("screen","pider.i_speed_tip")));
         int brkPt = 0; 
         for(SliderWidget sd : local_sliders){
             brkPt++; 
@@ -56,8 +59,8 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
             RedstoneFlightControlSet.trans("screen","pider.cor"), font, 0, 10, allData[7], 
             RedstoneFlightControlSet.transr("screen","pider.cor_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider.maxo"), font, 0, 15, allData[8], 
-            RedstoneFlightControlSet.transr("screen","pider.maxo_tip")));
+            RedstoneFlightControlSet.trans("screen","rs_maxo"), font, 0, 15, allData[8], 
+            RedstoneFlightControlSet.transr("screen","rs_maxo_tip")));
         
         Component[] modeDoc = new Component[]{
             RedstoneFlightControlSet.transr("screen", "pider.noact"),
@@ -109,7 +112,7 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
     public void updateValues(){
         super.updateValues();
         short[] allData = menu.getData(); 
-        if(allData == null || allData.length < 13) return;
+        if(allData == null || allData.length < 14) return;
         for(int i=0; i<local_sliders.size(); i++){
             local_sliders.get(i).setValue(allData[i]);
         }

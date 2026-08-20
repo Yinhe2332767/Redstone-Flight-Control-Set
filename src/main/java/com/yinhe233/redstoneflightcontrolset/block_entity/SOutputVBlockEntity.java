@@ -34,15 +34,16 @@ public class SOutputVBlockEntity extends SOutputBlockEntity{
 
     @Override
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {
-        int[] sigs = MathHelper.uncompressInt(back, 4);
+        int[] sigs = MathHelper.uncompressInt(back, 4, 3);
         int sigWS = sigs[0]; 
         int sigAD = sigs[1]; 
-        return new int[] {
-            -sigWS, 
-            -sigAD, 
-            sigAD, 
-            0,
-            sigWS, 
+        int sigCm = sigs[2];
+        return new int[] { //Being java, rewriting instead of adding arraies is slightly more efficient
+            Math.clamp(-sigWS + sigCm, -15, 15),
+            Math.clamp(-sigAD + sigCm, -15, 15), 
+            Math.clamp(sigAD + sigCm, -15, 15), 
+            0, 
+            Math.clamp(sigWS + sigCm, -15, 15), 
             0
         };
     }

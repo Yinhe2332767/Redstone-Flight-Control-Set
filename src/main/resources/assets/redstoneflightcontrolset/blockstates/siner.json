@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "redstoneflightcontrolset:block/siner", "y": 0},
+    "facing=east":  { "model": "redstoneflightcontrolset:block/siner", "y": 90},
+    "facing=south": { "model": "redstoneflightcontrolset:block/siner", "y": 180},
+    "facing=west":  { "model": "redstoneflightcontrolset:block/siner", "y": 270},
+    "facing=up":  { "model": "redstoneflightcontrolset:block/siner"},
+    "facing=down":  { "model": "redstoneflightcontrolset:block/siner"}
+  }
+}

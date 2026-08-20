@@ -48,4 +48,13 @@ public class MenuRegister {
                 }
             )
         );
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SinerMenu>> SINER_MENU =
+        MENUS.register("siner_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new SinerMenu(containerId, inv, extraData);
+                }
+            )
+        );
 }

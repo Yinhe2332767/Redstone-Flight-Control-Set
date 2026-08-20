@@ -26,7 +26,7 @@ public class PWMerBlock extends SignalProcessorBlock{
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource){
         super.tick(state, level, pos, randomSource);
-        level.scheduleTick(pos, this, 1);
+        level.scheduleTick(pos, this, 0);
     }
 
     @Override

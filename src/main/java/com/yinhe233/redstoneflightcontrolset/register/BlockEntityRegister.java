@@ -164,6 +164,30 @@ public class BlockEntityRegister {
                                 ).build(null)
                         );
         
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SinerBlockEntity>> SINER_BE =
+                        BLOCK_ENTITIES.register("siner_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SinerBlockEntity::new,
+                                        BlockRegister.SINER.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SinerMirroredBlockEntity>> SINER_MIRRORED_BE =
+                        BLOCK_ENTITIES.register("siner_mirrored_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SinerMirroredBlockEntity::new,
+                                        BlockRegister.SINER_MIRRORED.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SinerOutBlockEntity>> SINER_OUT_BE =
+                        BLOCK_ENTITIES.register("siner_out_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SinerOutBlockEntity::new,
+                                        BlockRegister.SINER_OUT.get()
+                                ).build(null)
+                        );
+        
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SOutputBlockEntity>> SOUTPUT_BE =
                         BLOCK_ENTITIES.register("soutput_be", () ->
                                 BlockEntityType.Builder.of(
@@ -177,6 +201,22 @@ public class BlockEntityRegister {
                                 BlockEntityType.Builder.of(
                                         SOutputVBlockEntity::new,
                                         BlockRegister.SOUTPUTV.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SPairedInputBlockEntity>> SPAIRED_INPUT_BE =
+                        BLOCK_ENTITIES.register("spaired_input_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SPairedInputBlockEntity::new,
+                                        BlockRegister.SPAIRED_INPUT.get()
+                                ).build(null)
+                        );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SCommonInputBlockEntity>> SCOMMON_INPUT_BE =
+                        BLOCK_ENTITIES.register("scommon_input_be", () ->
+                                BlockEntityType.Builder.of(
+                                        SCommonInputBlockEntity::new,
+                                        BlockRegister.SCOMMON_INPUT.get()
                                 ).build(null)
                         );
 

@@ -22,7 +22,7 @@ public abstract class PairedIOBlockEntity extends SignalFullBlockEntity{
 
     /** Flips sign of dir and its opposite pair */
     public void toggleSign(int dir){ // Is not really implemented. Seems like nether needed. 
-        int opp = MathHelper.circularAdd(dir, 2, this.postives.length); 
+        int opp = (int)MathHelper.circularAdd(dir, 2, this.postives.length); 
         this.postives[dir] = !this.postives[dir]; 
         this.postives[opp] = !this.postives[opp];
     }

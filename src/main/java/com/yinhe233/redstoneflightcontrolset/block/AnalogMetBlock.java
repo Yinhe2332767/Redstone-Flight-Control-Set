@@ -2,18 +2,17 @@ package com.yinhe233.redstoneflightcontrolset.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionResult;
+// import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Player;
+// import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
+// import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
-import net.minecraft.world.phys.BlockHitResult;
+// import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,11 +33,6 @@ public class AnalogMetBlock extends SignalProcessorBlock implements MenuedBlock{
         super(properties);
     }
 
-    @Override //懒了
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return true;
-    }
-
     @Override
     public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, Direction direction){
         if(direction == state.getValue(FACING).getOpposite()) return false; 
@@ -51,24 +45,11 @@ public class AnalogMetBlock extends SignalProcessorBlock implements MenuedBlock{
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof AnalogMetBlockEntity abe) {
-                player.openMenu(
-                    new SimpleMenuProvider(
-                        (id, inv, p) -> new AnalogMetMenu(id, inv, abe),
+    protected SimpleMenuProvider getMenu(BlockEntity be){
+        return new SimpleMenuProvider(
+                        (id, inv, p) -> new AnalogMetMenu(id, inv, be),
                         RedstoneFlightControlSet.transr("block", "analog_met")
-                    ), 
-                    buf -> {
-                        buf.writeBlockPos(pos);
-                    }
-                );
-                return InteractionResult.CONSUME;
-            }
-        }
-        return InteractionResult.PASS;
+                    );
     }
 
     @Override

@@ -50,9 +50,9 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
     /** Contains an universal signal change detector. Is liteally scan over all faces though, which is not efficient. 
      * Should override hasSigChanged() to a more efficient form whenever possible. 
      * */
-    public boolean updateOutput() {
-        if (this.level == null || this.level.isClientSide()) return false;
-        super.updateOutput();
+    @Override
+    public boolean updateOutput(long tickTime) {
+        if(!super.updateOutput(tickTime)) return false;
 
         // 6in6out
         int[] signals = getInputs();
@@ -65,6 +65,8 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
         if (this.outputChanged) {
             this.outputSignals = newOutput;
             this.outputChanged = false;
+            enforce0tUpdate(tickTime);
+            sendBlockUpdated();
             return true; 
         }
         return false;

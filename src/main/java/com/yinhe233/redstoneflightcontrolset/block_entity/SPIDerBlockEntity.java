@@ -38,8 +38,8 @@ public class SPIDerBlockEntity extends CrossPIDerBlockEntity{
     @Override
     protected int realProcessSignal(int[] inputs){
         return MathHelper.compressInt(
-        super.processSignal(inputs[0]-inputs[1], inputs[2], inputs[3]), 
-        cpid2.processSignal(inputs[4]-inputs[5], inputs[2], inputs[3]), 
+            cpid2.processSignal(inputs[5]-inputs[4], inputs[2], inputs[3]), 
+            super.processSignal(inputs[1]-inputs[0], inputs[2], inputs[3]), 
         4); 
     }
 

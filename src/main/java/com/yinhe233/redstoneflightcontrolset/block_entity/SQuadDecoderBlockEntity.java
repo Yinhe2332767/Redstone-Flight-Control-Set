@@ -16,19 +16,20 @@ public class SQuadDecoderBlockEntity extends SOutputBlockEntity{
         super(BlockEntityRegister.SQUAD_DECODER_BE.get(), pos, state);
     }
 
-    @Override //{front, left, right, back, up, down}
+    @Override //{front, left, right, back, up, down} {\, WD, SA, \, WA, SD}
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {
         // u = WA, d = SD, l = WD, r = SA
-        int[] sigs = MathHelper.uncompressInt(back, 4);
-        int sigWS = -sigs[0]; // ok I don't understand why but appearly this is reversed
-        int sigAD = -sigs[1]; 
+        int[] sigs = MathHelper.uncompressInt(back, 4, 3);
+        int sigWS = sigs[0]; 
+        int sigAD = sigs[1]; 
+        int sigCm = sigs[2];
         return new int[] {
             0, 
-            sigWS-sigAD, 
-            sigAD-sigWS, 
+            Math.clamp(sigWS-sigAD + sigCm, -15, 15), 
+            Math.clamp(sigAD-sigWS + sigCm, -15, 15), 
             0, 
-            sigWS+sigAD, 
-            -sigWS-sigAD};
+            Math.clamp(sigWS+sigAD + sigCm, -15, 15), 
+            Math.clamp(-sigWS-sigAD + sigCm, -15, 15)};
     }
 
     @Override

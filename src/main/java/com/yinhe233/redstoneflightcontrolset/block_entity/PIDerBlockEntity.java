@@ -4,6 +4,7 @@ import com.yinhe233.redstoneflightcontrolset.block.PIDerBlock;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 import com.yinhe233.redstoneflightcontrolset.utils.SelfCorrectData;
+// import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +22,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected double maxo = 15.0; 
     protected final double PACKAGE_SCALER = 10; 
     protected final double W_PACKAGE_SCALER = 100; 
+    protected final double SPD_PACKAGE_SCALER = 100; 
     protected short leftMode = 0; //0 nothing, 1 no int, 2 no p, 3 no deriv, 4 int only, 5 p only, 6 deriv only, 7 disable
     protected short rightMode = 0; //Can stack automatically
     protected short leftModeNow = 0; //mode change tracker
@@ -41,6 +43,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     public PIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){
         super(type, pos, state);
         this.input = new SelfCorrectData(); 
+        this.input.setCyclingRange(-15,15);
     }
 
     /** Secret constructor for declaring nested PIDerBEs */
@@ -203,13 +206,6 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
 
     protected void processInput(int back, int left, int right){
         // Process input signal based on mode setting
-        int lastData = (int)(this.input.getData()+0.5);
-        if(back == -15 && lastData+shifter >= 15){ //Handle cycling data (e.g. tilt angle)
-            this.input.setDataOnly(this.input.getData()-30); //should be 30 not 15 ???
-        }else if(back == 15 && lastData+shifter <= -15){
-            this.input.setDataOnly(this.input.getData()+30);
-        }
-
         onSideSigChanged(left, right);
         bf = back - shifter; 
         if(shifter != lastShifter){
@@ -253,10 +249,10 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     @Override
     protected void loadAdditional(CompoundTag tag, Provider registries) {
         super.loadAdditional(tag, registries);
-        this.input.loadFromIntArray(tag.getIntArray("pid_data"));
-        this.weights = MathHelper.unpackFromInts(tag.getIntArray("pid_weights"), W_PACKAGE_SCALER);
         this.input.updateLevels(tag.getShort("pid_lvi"), tag.getShort("pid_lvd")); 
+        this.input.loadFromIntArray(tag.getIntArray("pid_data"));
         this.input.changeDataCorrectionLimit(MathHelper.unpackFromShort(tag.getShort("pid_dcl"), PACKAGE_SCALER));
+        this.weights = MathHelper.unpackFromInts(tag.getIntArray("pid_weights"), W_PACKAGE_SCALER);
         this.maxo = (double)tag.getShort("pid_maxo");
         updateCaps(); 
         this.leftMode = tag.getShort("pid_left_mode"); 
@@ -283,24 +279,25 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         }
     }
 
-    /** {wi, wp, wd, ni, nd, di, dd, dclim, scaler}
+    /** {wi, wp, wd, vi, ni, nd, di, dd, dclim, maxo, lm, rm, lt, rt}
      * -> 
-     * {wi, di, wp, wd, dd}, set(ni,nd), set(clim), sc
+     * {wi, di, wp, wd, dd}, vi, set(ni,nd), set(clim), maxo, lm, rm, lt, rt
      * */ 
     @Override
     public void setAll(short[] data) {
         this.weights[0] = MathHelper.unpackFromShort(data[0], W_PACKAGE_SCALER);
-        this.weights[1] = MathHelper.unpackFromShort(data[5], PACKAGE_SCALER);
+        this.weights[1] = MathHelper.unpackFromShort(data[6], PACKAGE_SCALER);
         this.weights[2] = MathHelper.unpackFromShort(data[1], W_PACKAGE_SCALER); 
         this.weights[3] = MathHelper.unpackFromShort(data[2], W_PACKAGE_SCALER);
-        this.weights[4] = MathHelper.unpackFromShort(data[6], PACKAGE_SCALER);
-        this.input.updateLevels(data[3], data[4]);
-        this.input.changeDataCorrectionLimit(MathHelper.unpackFromShort(data[7], PACKAGE_SCALER));
-        this.maxo = (double)data[8];
-        this.leftMode = data[9]; 
-        this.rightMode = data[10]; 
-        this.leftToggle = MathHelper.unpackFromShort(data[11]); 
-        this.rightToggle = MathHelper.unpackFromShort(data[12]); 
+        this.weights[4] = MathHelper.unpackFromShort(data[7], PACKAGE_SCALER);
+        this.input.setIntSpeed(MathHelper.unpackFromShort(data[3], SPD_PACKAGE_SCALER));
+        this.input.updateLevels(data[4], data[5]);
+        this.input.changeDataCorrectionLimit(MathHelper.unpackFromShort(data[8], PACKAGE_SCALER));
+        this.maxo = (double)data[9];
+        this.leftMode = data[10]; 
+        this.rightMode = data[11]; 
+        this.leftToggle = MathHelper.unpackFromShort(data[12]); 
+        this.rightToggle = MathHelper.unpackFromShort(data[13]); 
         if(leftMode == 0 && rightMode == 0) resetModes();
         updateCaps(); 
         sendBlockUpdated();
@@ -312,6 +309,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
             MathHelper.packageIntoShort(this.weights[0], W_PACKAGE_SCALER), 
             MathHelper.packageIntoShort(this.weights[2], W_PACKAGE_SCALER), 
             MathHelper.packageIntoShort(this.weights[3], W_PACKAGE_SCALER),
+            MathHelper.packageIntoShort(this.input.getIntSpeed(), SPD_PACKAGE_SCALER),
             (short) this.input.getIntLevel(),
             (short) this.input.getDerivLevel(),
             MathHelper.packageIntoShort(this.weights[1], PACKAGE_SCALER),

@@ -134,6 +134,24 @@ public class ItemRegister {
                         BlockRegister.SIGNAL_PASSER
                 );
 
+        public static final DeferredItem<BlockItem> SINER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "siner",
+                        BlockRegister.SINER
+                );
+
+        public static final DeferredItem<BlockItem> SINER_MIRRORED_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "siner_mirrored",
+                        BlockRegister.SINER_MIRRORED
+                );
+
+        public static final DeferredItem<BlockItem> SINER_OUT_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "siner_out",
+                        BlockRegister.SINER_OUT
+                );
+
         public static final DeferredItem<BlockItem> SOUTPUT_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "soutput",
@@ -144,6 +162,18 @@ public class ItemRegister {
                 ITEMS.registerSimpleBlockItem(
                         "soutputv",
                         BlockRegister.SOUTPUTV
+                );
+
+        public static final DeferredItem<BlockItem> SPAIRED_INPUT_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "spaired_input",
+                        BlockRegister.SPAIRED_INPUT
+                );
+
+        public static final DeferredItem<BlockItem> SCOMMON_INPUT_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "scommon_input",
+                        BlockRegister.SCOMMON_INPUT
                 );
 
         public static final DeferredItem<BlockItem> SPIDER_ITEM =

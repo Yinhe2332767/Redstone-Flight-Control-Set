@@ -8,6 +8,26 @@ package com.yinhe233.redstoneflightcontrolset.utils;
 public class SelfCorrectData extends DerivAndInt{
     private double dataCorrectionLimit;
     private final int SAVE_DIGITS = 5; 
+    private double cyclingMin = -Double.MAX_VALUE;
+    private double cyclingMax = Double.MAX_VALUE; 
+    private double cyclingPeriod = Double.MAX_VALUE; 
+
+    // The input is considered "cycled" when: 
+    // (The predicted data is 
+    //      < cyclingMin + cyclePredTol*cyclingPeriod
+    // && The new input is 
+    //      > cyclingMax - cycleDataTol*cyclingPeiord
+    // ) || (
+    // The predicted data is 
+    //      > cyclingMax - cyclePredTol*cyclingPeriod
+    // && The new input is 
+    //      < cyclingMin + cycleDataTol*cyclingPeiord
+    //)
+    private double cyclePredTol = 0.1; 
+    private double cycleDataTol = 0.3; 
+    // Just to speed things up
+    private double cyclePTm = cyclingMin+cyclingPeriod*cyclePredTol;
+    private double cyclePTM = cyclingMax-cyclingPeriod*cyclePredTol;
 
     public SelfCorrectData(int intLevels, int derivLevels, double dataCorrectionLimit){
         super(intLevels, derivLevels);
@@ -15,20 +35,21 @@ public class SelfCorrectData extends DerivAndInt{
     }
 
     public SelfCorrectData(int intLevels, int derivLevels){
-        this(intLevels,derivLevels,0.5);
+        this(intLevels,derivLevels,0.3);
     }
 
     public SelfCorrectData(int derivLevels){
-        this(1,derivLevels,0.5);
+        this(1,derivLevels);
     }
 
     public SelfCorrectData(){
-        this(1,1,0.5);
+        this(1);
     }
 
     @Override
     public void loadData(double newData, double dt){
-        super.loadData(this.correctData(newData, dt), dt);
+        
+        super.loadData(this.correctData(MathHelper.circularAdd(newData, 0, cyclingMin, cyclingMax), dt), dt);
     }
 
     @Override
@@ -37,7 +58,19 @@ public class SelfCorrectData extends DerivAndInt{
     }
 
     private double correctData(double newData, double dt){ // Attempt to correct input data using derivatives. Also "corrects" derivatives along the way
-        return this.scaleToDCL(this.predDelta(dt)) + newData;
+        double cor = this.scaleToDCL(this.predDelta(dt));
+        prepCycling(cor, newData);
+        return cor + newData;
+    }
+
+    private void prepCycling(double cor, double newData){ // Getting internal storage ready for a warp. 
+        double crs = this.getData() + cor;
+        double diffJ = (newData-cyclingMin)/cyclingPeriod;
+        if(crs < cyclePTm && diffJ > 1-cycleDataTol) {
+            super.setDataOnly(this.getData() + cyclingPeriod);
+        }else if(crs > cyclePTM && diffJ < cycleDataTol) {
+            super.setDataOnly(this.getData() - cyclingPeriod);
+        }
     }
 
     private double scaleToDCL(double raw){ // raw -> (-DCL, DCL)
@@ -88,4 +121,19 @@ public class SelfCorrectData extends DerivAndInt{
             allData[i] = dd/Math.pow(10, SAVE_DIGITS);
         }
     }
+
+    /** Set cycling limits to enable cycling data. Range [min, max+0.01) */
+    public void setCyclingRange(double min, double max){
+        if(min > max) setCyclingRange(max, min);
+        this.cyclingMin = min; this.cyclingMax = max+0.01; 
+        this.cyclingPeriod = cyclingMax-cyclingMin;
+        this.cyclePTm = cyclingMin+cyclingPeriod*cyclePredTol;
+        this.cyclePTM = cyclingMax-cyclingPeriod*cyclePredTol;
+    }
+    public double getCyclingMin(){return this.cyclingMin;}
+    public double getCyclingMax(){return this.cyclingMax;} 
+    public double getCyclingPredTol(){return this.cyclePredTol;}
+    public void setCyclingPredTol(double newTol){this.cyclePredTol = newTol;}
+    public double getCyclingDataTol(){return this.cycleDataTol;}
+    public void setCyclingDataTol(double newTol){this.cycleDataTol = newTol;}
 }

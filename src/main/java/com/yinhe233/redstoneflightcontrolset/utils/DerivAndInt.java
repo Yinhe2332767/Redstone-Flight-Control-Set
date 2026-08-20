@@ -11,6 +11,7 @@ public class DerivAndInt {
     double intCap = 30; // Hard prevention of signal explosion. Scales calculated IDs to corresponding caps
     double derivCap = 40; // In the ideal case, weights should be designed so this is effectively non-existent
     boolean noIntWhenShrinking = false; //feature reserved for tests
+    double intSpeed = 1; 
 
     /**
      * Specifies how many level of integrals and derivatives you want
@@ -33,7 +34,7 @@ public class DerivAndInt {
      * The default number for both (1 int & 1 deriv)
      */
     public DerivAndInt(){
-        this(1,1);
+        this(1);
     }
 
     private void initAllData(){
@@ -70,7 +71,7 @@ public class DerivAndInt {
             MathHelper.sameSign(newData, this.getData()) && 
             Math.abs(newData) < Math.abs(this.getData())) return; 
 
-        double buffer1 = limTo(this.integral(this.allData[this.intLevels-1], newData, dt), intCap);
+        double buffer1 = limTo(this.integral(this.allData[this.intLevels-1], newData*intSpeed, dt), intCap);
         double buffer2 = 0;
         for(int i=this.intLevels-1; i>0; i--){
             buffer2 = limTo(this.integral(this.allData[i-1], buffer1, dt), intCap);
@@ -122,6 +123,8 @@ public class DerivAndInt {
      * @return [deriv_1, deriv_2, ..., deriv_n]
      */
     public double[] getDerivs(){
+        // debugerFc.log("deriv lvls", this.derivLevels); 
+        // debugerFc.logArr("allData", this.allData);
         if(this.derivLevels <= 0) return new double[0];
         double[] derivs = new double[this.derivLevels];
         System.arraycopy(this.allData, this.intLevels+1, derivs, 0, this.derivLevels);
@@ -183,14 +186,12 @@ public class DerivAndInt {
         return num;
     }
 
-    public void setIntCap(double newIntCap){
-        this.intCap = newIntCap; 
-    }
-
-    public void setDerivCap(double newDerivCap){
-        this.derivCap = newDerivCap; 
-    }
-
     public double getIntCap(){return this.intCap;}
+    public void setIntCap(double newIntCap){this.intCap = newIntCap;}
+
     public double getDerivCap(){return this.derivCap;}
+    public void setDerivCap(double newDerivCap){this.derivCap = newDerivCap;}
+
+    public double getIntSpeed(){return this.intSpeed;}
+    public void setIntSpeed(double newSpd){this.intSpeed = newSpd;}
 }

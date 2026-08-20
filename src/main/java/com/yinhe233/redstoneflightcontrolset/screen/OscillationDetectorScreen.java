@@ -28,8 +28,8 @@ public class OscillationDetectorScreen extends BaseScreen<OscillationDetectorMen
             RedstoneFlightControlSet.trans("screen", "osci.ddz"), font, 0, 15, allData[0], 
             RedstoneFlightControlSet.transr("screen", "osci.ddz_tip"));
         outpt = new SliderWidget(
-            RedstoneFlightControlSet.trans("screen", "osci.out"), font, 0, 15, allData[1], 
-            RedstoneFlightControlSet.transr("screen", "osci.out_tip"));
+            RedstoneFlightControlSet.trans("screen", "rs_out"), font, 0, 15, allData[1], 
+            RedstoneFlightControlSet.transr("screen", "rs_out_tip"));
         addSlider.accept(ddz);
         addSlider.accept(outpt);
     }

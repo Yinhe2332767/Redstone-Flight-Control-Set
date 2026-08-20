@@ -14,20 +14,31 @@ public class MathHelper {
         T,F,O
     }
 
+    public static double d2r(short deg){
+        return ((double)deg) * Math.PI/180.0;
+    }
+
     public static boolean sameSign(double a, double b){
         return (a>0&&b>0) || (a==0&&b==0) || (a<0&&b<0);
     }
 
+    public static Object[] swap(Object[] arr, int ia, int ib){
+        Object a = arr[ia]; 
+        arr[ia] = arr[ib]; 
+        arr[ib] = a; 
+        return arr;
+    }
+
     /** Adds a+b but cycles in [min, max)*/
-    public static int circularAdd(int a, int b, int min, int max){
-        int raw = a+b; 
-        int diff = max-min; 
+    public static double circularAdd(double a, double b, double min, double max){
+        double raw = a+b; 
+        double diff = max-min; 
         while(raw<min){raw += diff;}
         while(raw>=max){raw -= diff;}
         return raw;
     }
 
-    public static int circularAdd(int a, int b, int max){
+    public static double circularAdd(double a, double b, double max){
         return circularAdd(a, b, 0, max); 
     }
 
@@ -102,7 +113,7 @@ public class MathHelper {
     }
 
     /** 2 args shortcut */
-    public static int compressInt(int top, int btm, int digits){ return compressInt(new int[] {top, btm}, digits);} 
+    public static int compressInt(int top, int btm, int digits){ return compressInt(new int[] {btm, top}, digits);} 
 
     /** The reverse operation of compressInt. Shares the same assumptions. Returns {top, btm}*/
     public static int[] uncompressInt(int compressed, int digits, int expectedInts){
