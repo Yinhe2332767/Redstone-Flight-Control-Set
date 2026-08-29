@@ -3,7 +3,8 @@ Open source & issues here. For downloads, please go to curseforge / modrinth.
 CourseForge: https://www.curseforge.com/minecraft/mc-mods/redstone-flight-control-set  
 Modrinth: https://modrinth.com/mod/redstone-flight-control-set
 
-Tutorial video (CN, EN sub): https://www.bilibili.com/video/BV1t58X6BEow
+Tutorial video (CN, EN sub): https://www.bilibili.com/video/BV1t58X6BEow  
+
 **Quick tutorial of how to make a control system:  **  
 The core of this mod (when used for flight control) is nothing but how to get redstone signal into and out of a PID controller chip.  
 The graph below represents the most basic form of data flow: sensor -> input-er (sometimes skipped) -> PIDer -> output-er -> link to flaps, trusters, etc  
