@@ -92,8 +92,11 @@ public abstract class SignalProcessorBlock extends SimpleRSInOutBlock {
     }
 
     @Override
-    public BlockState rotate(BlockState state, Rotation rot) {
-        return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
+    public BlockState rotate(BlockState state, Rotation rot) { 
+        if (state == null || rot == null) return state; 
+        Direction rd = rot.rotate(state.getValue(FACING));
+        if (rd == null) return state; 
+        return state.setValue(FACING, rd);
     }
 
     // 支持方块被镜像

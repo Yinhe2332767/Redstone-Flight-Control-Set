@@ -43,7 +43,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     public PIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){
         super(type, pos, state);
         this.input = new SelfCorrectData(); 
-        this.input.setCyclingRange(-15,15);
+        this.input.setCyclingRange(-19,19);
     }
 
     /** Secret constructor for declaring nested PIDerBEs */
@@ -207,12 +207,12 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected void processInput(int back, int left, int right){
         // Process input signal based on mode setting
         onSideSigChanged(left, right);
-        bf = back - shifter; 
+        bf = back; 
         if(shifter != lastShifter){
             this.input.setDataOnly(this.input.getData() + (shifter - lastShifter));
         }
 
-        this.input.loadData(bf, 0.05);
+        this.input.loadData(bf - shifter, 0.05);
     }
 
     @Override
@@ -267,11 +267,11 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     }
 
     protected void updateCaps(){
-        if(this.weights[3] == 0 || this.leftFilter[2]*this.rightFilter[2] == 0){
-            this.input.setDerivCap(0.001);
-        }else{
-            this.input.setDerivCap(Math.min(Math.abs(15.0/this.weights[3]),20));
-        }
+        // if(this.weights[3] == 0 || this.leftFilter[2]*this.rightFilter[2] == 0){ //Needs deriv on for data self correction
+        //     this.input.setDerivCap(0.001);
+        // }else{
+        //     this.input.setDerivCap(Math.min(Math.abs(15.0/this.weights[3]),20));
+        // }
         if(this.weights[0] == 0 || this.leftFilter[0]*this.rightFilter[0] == 0){
             this.input.setIntCap(0.001);
         }else{

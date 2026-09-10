@@ -2,6 +2,7 @@ package com.yinhe233.redstoneflightcontrolset.block_entity;
 
 import com.yinhe233.redstoneflightcontrolset.block.SignalFullBlock;
 import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
+import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,7 +19,9 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
     }
 
     /** Returns directions in {front, left, right, back, up, down} */
+    @Override 
     public Direction[] getDirs(Direction facing, Direction norm){
+        if (errored) return new Direction[6];
         return new Direction[] {
             facing, 
             DirectionHelper.fakeCross(norm, facing), 
@@ -29,10 +32,20 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
         };
     }
 
+    @Override 
     public void updateDirs(){
+        if (errored) return; 
         BlockState selfState = this.getBlockState();
+        if (selfState == null) {
+            raiseError();
+            return;
+        }
         Direction facing = selfState.getValue(SignalFullBlock.FACING);
         Direction norm = selfState.getValue(SignalFullBlock.NORM);
+        if (MathHelper.hasNull(new Object[] {facing, norm})) {
+            raiseError();
+            return;
+        }
         this.dirs = getDirs(facing, norm); 
         this.dir2Index.clear();
         for(int i=0; i<this.dirs.length; i++){
@@ -41,6 +54,7 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
     }
 
     protected boolean hasSigChanged(int[] newSig){
+        if (errored) return false;
         for(int i=0; i<6; i++){
             if(newSig[i] != this.outputSignals[i]){return true;}
         }
@@ -77,6 +91,7 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
     }
 
     public int getOutputByDir(Direction side){
+        if (errored) return 0;
         return this.outputSignals[this.dir2Index.get(side)];
     }
 

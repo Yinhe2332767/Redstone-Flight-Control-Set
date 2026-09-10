@@ -28,12 +28,7 @@ public class SinerMenu extends BaseMenu<SinerBlockEntity>{
         if(this.blockEntity instanceof SinerBlockEntity be) return be.getAll();
         return new short[3];
     }
-
-    // @Override
-    // protected Block getBlockType() {
-    //     return BlockRegister.ANALOG_MET.get();
-    // }
-
+    
     @Override
     protected void beProcess(short[] newData) {
         if(this.blockEntity instanceof SinerBlockEntity be) be.setAll(newData);

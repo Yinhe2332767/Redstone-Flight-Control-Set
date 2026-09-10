@@ -44,6 +44,12 @@ public class BlockRegister {
         public static final DeferredBlock<HOLCBlock> HOLC =
                 BLOCKS.register("holc", () -> new HOLCBlock(HOLCBlock.BLOCK_PROPERTIES));
 
+        public static final DeferredBlock<MixerBlock> MIXER =
+                BLOCKS.register("mixer", () -> new MixerBlock(MixerBlock.BLOCK_PROPERTIES));
+        
+        public static final DeferredBlock<MOSFETBlock> MOSFET =
+                BLOCKS.register("mosfet", () -> new MOSFETBlock(MOSFETBlock.BLOCK_PROPERTIES));
+
         public static final DeferredBlock<OscillationDetectorBlock> OSCI_DETECTOR =
                 BLOCKS.register("osci_detector", () -> new OscillationDetectorBlock(OscillationDetectorBlock.BLOCK_PROPERTIES));
 

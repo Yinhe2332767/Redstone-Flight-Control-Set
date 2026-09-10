@@ -57,4 +57,13 @@ public class MenuRegister {
                 }
             )
         );
+
+    public static final DeferredHolder<MenuType<?>, MenuType<MixerMenu>> MIXER_MENU =
+        MENUS.register("mixer_menu",
+            () -> IMenuTypeExtension.create(
+                (containerId, inv, extraData) -> {
+                    return new MixerMenu(containerId, inv, extraData);
+                }
+            )
+        );
 }

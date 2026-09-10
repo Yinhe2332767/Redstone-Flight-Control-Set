@@ -48,8 +48,7 @@ public class SelfCorrectData extends DerivAndInt{
 
     @Override
     public void loadData(double newData, double dt){
-        
-        super.loadData(this.correctData(MathHelper.circularAdd(newData, 0, cyclingMin, cyclingMax), dt), dt);
+        super.loadData(this.correctData(Math.clamp(newData, cyclingMin, cyclingMax), dt), dt);
     }
 
     @Override

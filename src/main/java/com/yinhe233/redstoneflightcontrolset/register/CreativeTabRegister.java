@@ -28,7 +28,9 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.HOLC.get()));
                         output.accept(new ItemStack(BlockRegister.SINER.get())); 
                         output.accept(new ItemStack(BlockRegister.SINER_MIRRORED.get())); 
+                        output.accept(new ItemStack(BlockRegister.MIXER.get()));
                         
+                        output.accept(new ItemStack(BlockRegister.MOSFET.get()));
                         output.accept(new ItemStack(BlockRegister.ADD_MINUSER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_ADDER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_MINUSER.get()));

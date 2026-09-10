@@ -100,6 +100,23 @@ public class BlockEntityRegister {
                         ).build(null)
                 );
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MixerBlockEntity>> MIXER_BE =
+                BLOCK_ENTITIES.register("mixer_be", () ->
+                        BlockEntityType.Builder.of(
+                                MixerBlockEntity::new,
+                                BlockRegister.MIXER.get()
+                        ).build(null)
+                );
+
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MOSFETBlockEntity>> MOSFET_BE =
+                BLOCK_ENTITIES.register("mosfet_be", () ->
+                        BlockEntityType.Builder.of(
+                                MOSFETBlockEntity::new,
+                                BlockRegister.MOSFET.get()
+                        ).build(null)
+                );
+
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OscillationDetectorBlockEntity>> OSCI_DETECTOR_BE =
                 BLOCK_ENTITIES.register("osci_detector_be", () ->
                         BlockEntityType.Builder.of(

@@ -2,6 +2,8 @@ package com.yinhe233.redstoneflightcontrolset;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,6 +12,7 @@ import com.yinhe233.redstoneflightcontrolset.network.*;
 import com.yinhe233.redstoneflightcontrolset.register.*;
 import com.yinhe233.redstoneflightcontrolset.screen.*;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -57,6 +60,7 @@ public class RedstoneFlightControlSet {
         event.register(MenuRegister.OSCI_MENU.get(), OscillationDetectorScreen::new);
         event.register(MenuRegister.HOLC_MENU.get(), HOLCScreen::new);
         event.register(MenuRegister.SINER_MENU.get(), SinerScreen::new);
+        event.register(MenuRegister.MIXER_MENU.get(), MixerScreen::new);
     }
 
     private void registerPacket(final RegisterPayloadHandlersEvent event) {  
@@ -113,5 +117,12 @@ public class RedstoneFlightControlSet {
                 sc.updateValues(); 
             }
         });
+    }
+
+    /** Broadcast to add players in server. server = if(event.getEntity() instanceof ServerPlayer sp) sp.level() */
+    public static void sayAtA(MinecraftServer server, String msg) {
+        if (server == null || msg == null) return;
+        Component say = Component.literal(msg).withStyle(ChatFormatting.RED);
+        server.getPlayerList().broadcastSystemMessage(say, false); // false = 聊天栏，true = 动作栏
     }
 }

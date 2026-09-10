@@ -12,6 +12,8 @@
   "block.redstoneflightcontrolset.half_adder": "\"半加器\"",
   "block.redstoneflightcontrolset.half_minuser": "半减器",
   "block.redstoneflightcontrolset.holc": "高开低闭片",
+  "block.redstoneflightcontrolset.mixer": "信号混合片",
+  "block.redstoneflightcontrolset.mosfet": "猫屎肥",
   "block.redstoneflightcontrolset.osci_detector": "震荡检测片",
   "block.redstoneflightcontrolset.pwmer": "PWM片",
   "block.redstoneflightcontrolset.pider": "PID片",
@@ -64,6 +66,9 @@
   "screen.redstoneflightcontrolset.siner.cw": "反向",
   "screen.redstoneflightcontrolset.holc.low": "低阈值",
   "screen.redstoneflightcontrolset.holc.high": "高阈值",
+  "screen.redstoneflightcontrolset.mixer.wl": "左输入权重(x0.01)",
+  "screen.redstoneflightcontrolset.mixer.wr": "右输入权重(x0.01)",
+  "screen.redstoneflightcontrolset.mixer.wb": "后输入权重(x0.01)",
 
   "screen.redstoneflightcontrolset.rs_output_tip": "调节信号输出。\n如有支持，负信号仅对同mod方块有效。",
   "screen.redstoneflightcontrolset.rs_maxo_tip": "最大输出为±这个。",
@@ -85,10 +90,13 @@
   "screen.redstoneflightcontrolset.siner.otherway_tip": "如果你的直升机会自己桶滚，设置为反向。\n在代码运算中，默认旋转方向为从上往下看逆时针。默认方块朝向为向后（对应直升机图标）。",
   "screen.redstoneflightcontrolset.holc.low_tip": "后输入<该值时开始输出。",
   "screen.redstoneflightcontrolset.holc.high_tip": "后输入>=该值时停止输出。",
+  "screen.redstoneflightcontrolset.mixer.wl_tip": "左输入权重。真实值是设定值*0.01.",
+  "screen.redstoneflightcontrolset.mixer.wr_tip": "右输入权重。真实值是设定值*0.01.",
+  "screen.redstoneflightcontrolset.mixer.wb_tip": "后输入权重。真实值是设定值*0.01.",
 
   "item.redstoneflightcontrolset.shiftit": "按下[Shift]查看说明...",
   "item.redstoneflightcontrolset.plier": "尖嘴钳",
-  "item.redstoneflightcontrolset.plier.detail": "它是一个§o*扳手*§r。\nShift+右键§o*夹爆*§r一切硬度0~1的方块及部分功能方块。",
+  "item.redstoneflightcontrolset.plier.detail": "它是一个§o*扳手*§r。\nShift+右键§o*夹爆*§r一切硬度0~1的方块及部分功能方块。也可以夹生物。",
   "item.redstoneflightcontrolset.comm_shift_paired_output.detail": "成对输出但是允许通过上下后面添加同向偏转值，按面标签分正负。\n例：如后输入-5（成对输出左0右5），上输入2，则输出左2右7.",
   "item.redstoneflightcontrolset.cross_pider.detail": "PID片但是读取(后方方块朝向自己的面-远离自己的面)作为输入。\n简单来说，屁股朝倾角传感器。用两个来做完整倾斜PID。",
   "item.redstoneflightcontrolset.diff_shift_paired_output.detail": "其实和成对输出没啥关系更像信号扩散器。对后输入信号给出左+右-的偏转，偏转值由上下后面输入，按面标签分正负。\n例：如后输入3，上输入2，则输出左5右1.",
@@ -100,6 +108,8 @@
   "item.redstoneflightcontrolset.half_adder.detail": "\"全加器\"但不接受侧面输入。压缩电路时或许有用。",
   "item.redstoneflightcontrolset.half_minuser.detail": "全减器但不接受侧面输入。压缩电路时或许有用。",
   "item.redstoneflightcontrolset.holc.detail": "后输入低于低阈值时输出信号，高于高阈值时关闭信号，就像空调控制。\nShift+右键打开控制菜单。",
+  "item.redstoneflightcontrolset.mixer.detail": "加权混合(相加)后方和侧边输入信号。\n权重通过Shift+右键菜单设定。",
+  "item.redstoneflightcontrolset.mosfet.detail": "上信号>0时输出后信号。可旋转到使用侧信号通断。",
   "item.redstoneflightcontrolset.osci_detector.detail": "在后信号连续两次穿过0点(\"震荡\")时发送一次脉冲。\nShift+右键可以调节死区和输出值。",
   "item.redstoneflightcontrolset.pwmer.detail": "输出[输入-1, 输入]的PWM信号。\n侧边输入控制高信号占比，侧边0时输出=恒定输入-1，15时=恒定输入。\n侧输入不接受负信号。",
   "item.redstoneflightcontrolset.pider.detail": "对后输入信号解算PID输出。\nShift+右键打开控制菜单。\n更多细节见菜单。",
@@ -124,5 +134,8 @@
   "redstoneflightcontrolset.configuration.section.redstoneflightcontrolset.common.toml.title": "红石飞控组件设置",
   "config.redstoneflightcontrolset.bgc": "菜单背景颜色(16进制alpha-R-G-B每个占2位)。默认0xFF616161.",
   "config.redstoneflightcontrolset.bdc": "菜单边界线颜色。默认0xFF878787.",
-  "config.redstoneflightcontrolset.spc": "菜单分割线颜色。默认0xFF727272."
+  "config.redstoneflightcontrolset.spc": "菜单分割线颜色。默认0xFF727272.",
+
+  "error.redstoneflightcontrolset.1": "位于",
+  "error.redstoneflightcontrolset.2": "的方块已因错误被冻结以阻止进一步崩溃。如果您可以通过对新放置的方块重复刚才的操作再次触发该问题，请汇报到RSFC github: https://github.com/Yinhe2332767/Redstone-Flight-Control-Set."
 }

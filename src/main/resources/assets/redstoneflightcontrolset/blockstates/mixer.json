@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "redstoneflightcontrolset:block/mixer", "y": 0},
+    "facing=east":  { "model": "redstoneflightcontrolset:block/mixer", "y": 90},
+    "facing=south": { "model": "redstoneflightcontrolset:block/mixer", "y": 180},
+    "facing=west":  { "model": "redstoneflightcontrolset:block/mixer", "y": 270},
+    "facing=up":  { "model": "redstoneflightcontrolset:block/mixer"},
+    "facing=down":  { "model": "redstoneflightcontrolset:block/mixer"}
+  }
+}

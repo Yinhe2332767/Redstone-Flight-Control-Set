@@ -37,11 +37,13 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
     }
 
     public int getOutput(){
+        if (errored) return 0;
         return this.outputSignal;
     }
 
     @Override
     public int getOutputByDir(Direction dir){
+        if (errored) return 0;
         if(dir == this.dirs[0]){
             return this.outputSignal;
         }
@@ -50,6 +52,7 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
 
     @Override
     public BlockPos[] getOutputPoses(){
+        if (errored) return new BlockPos[1];
         return new BlockPos[] {this.neighbors[0]}; 
     }
 
@@ -64,6 +67,7 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
 
     @Override
     public Direction[] getDirs(Direction facing, Direction norm) {
+        if (errored) return new Direction[6];
         Direction nrm = Direction.UP; 
         if(facing == Direction.UP){
             nrm = Direction.SOUTH; 
@@ -82,8 +86,17 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
 
     @Override
     public void updateDirs() {
+        if (errored) return; 
         BlockState selfState = this.getBlockState();
+        if (selfState == null) {
+            raiseError();
+            return;
+        }
         Direction facing = selfState.getValue(SignalProcessorBlock.FACING);
+        if (facing == null) {
+            raiseError();
+            return;
+        }
         this.dirs = this.getDirs(facing, facing); 
     }
 }

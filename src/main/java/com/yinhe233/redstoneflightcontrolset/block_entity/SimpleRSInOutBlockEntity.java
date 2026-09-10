@@ -2,10 +2,12 @@ package com.yinhe233.redstoneflightcontrolset.block_entity;
 
 import java.util.HashMap;
 
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,6 +20,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     protected int forceUpdateCounter = 0; 
     protected int forceUpdateAt = 1200; // Every this much tick send a forced direction update, so it'll work with mods rotating blocks in weird ways.
     private long lastUpdatedTick = 0; 
+    protected boolean errored = false; 
 
     /** To make a two-arg constructor: 
      * this(BlockEntityRegister.YOUR_BE.get(), pos, state)
@@ -37,6 +40,11 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
 
     public BlockPos[] neighborPoses(Direction[] dirs){
         BlockPos[] poses = new BlockPos[dirs.length]; 
+        if (errored) return poses; 
+        if (worldPosition == null || MathHelper.hasNull(dirs)){
+            raiseError();
+            return poses;
+        } 
         for(int i=0; i<dirs.length; i++){
             poses[i] = worldPosition.relative(dirs[i]);
         }
@@ -49,16 +57,19 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     public void updateNeighborPoses(){
+        if (errored) return;
         this.neighbors = this.neighborPoses();
     }
 
     public void updateAll(){
+        if (errored) return;
         this.updateDirs();
         this.updateNeighborPoses();
     }
 
     /** Enforces a block update. Used in menu-based blocks. Provided as a toolfunc. Is NOT called in the common process */
     public void sendBlockUpdated(){
+        if (errored) return;
         this.setChanged();
         if (this.getLevel() != null && !this.getLevel().isClientSide) {
             this.getLevel().sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
@@ -67,12 +78,14 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     private int rsGetHelper(BlockPos nb, Direction dir_nb_to){
+        if (errored) return 0;
         return Math.max(
             level.getSignal(nb, dir_nb_to), 
             level.getDirectSignal(nb, dir_nb_to.getOpposite()));
     }
 
     protected int getNeighborOutput(BlockPos nb, Direction dir_nb_to){
+        if (errored) return 0;
         if(level.getBlockEntity(nb) instanceof SimpleRSInOutBlockEntity srbe){
             return srbe.getOutputByDir(dir_nb_to);
         }
@@ -80,6 +93,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     protected int getSNeighborOutput(BlockPos nb, Direction dir_nb_to, Direction p1, Direction n1, Direction p2, Direction n2){
+        if (errored) return 0;
         if(level.getBlockEntity(nb) instanceof SimpleRSInOutBlockEntity srbe){
             return srbe.getOutputByDir(dir_nb_to);
         }
@@ -88,6 +102,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
 
     protected int[] getInputs(){
         int[] signals = new int[6]; 
+        if (errored) return signals;
         for(int i=0; i<signals.length; i++){
             signals[i] = getNeighborOutput(this.neighbors[i], this.dirs[i].getOpposite()); 
         }
@@ -105,6 +120,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
      */
 
     protected void forceUpdateAdd(){
+        if (errored) return;
         this.forceUpdateCounter++; 
         if(this.forceUpdateCounter > forceUpdateAt){
             this.forceUpdateCounter = 0;
@@ -122,6 +138,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     protected boolean updateOutputRaw(long tickTime){
+        if (errored) return false; 
         if (this.level == null || this.level.isClientSide()) return false;
         if (!shouldUpdate(tickTime)) return false; 
         forceUpdateAdd();
@@ -131,6 +148,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
 
     /** Call after calculation complete for 0t update chain */
     protected void enforce0tUpdate(long tickTime){
+        if (errored) return; 
         for(int i=0; i<6; i++){
             if(level.getBlockEntity(this.neighbors[i]) instanceof SimpleRSInOutBlockEntity be){
                 be.updateOutput(tickTime);
@@ -138,5 +156,21 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
         }
     }
 
-    public boolean shouldUpdate(long tickTime) {return tickTime > lastUpdatedTick;}
+    public boolean shouldUpdate(long tickTime) {
+        if (errored) return false; 
+        return tickTime != lastUpdatedTick;
+    }
+
+    protected void raiseError(){
+        errored = true; 
+        String pos = "UNKNOWN"; 
+        if(worldPosition != null){
+            pos = worldPosition.toString();
+        }
+        String msg = "[RSFC]" +
+        RedstoneFlightControlSet.trans("error", "1") +pos+ 
+        RedstoneFlightControlSet.trans("error", "2");
+        RedstoneFlightControlSet.LOGGER.error(msg); 
+        if(level instanceof ServerLevel sl) RedstoneFlightControlSet.sayAtA(sl.getServer(), msg);
+    }
 }

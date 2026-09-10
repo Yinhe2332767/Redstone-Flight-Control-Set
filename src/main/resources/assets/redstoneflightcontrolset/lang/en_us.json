@@ -12,6 +12,8 @@
   "block.redstoneflightcontrolset.half_adder": "Half Adder",
   "block.redstoneflightcontrolset.half_minuser": "Half Minuser",
   "block.redstoneflightcontrolset.holc": "High-Open-Low-Close Widget",
+  "block.redstoneflightcontrolset.mixer": "Signal Mixer",
+  "block.redstoneflightcontrolset.mosfet": "MOSFET",
   "block.redstoneflightcontrolset.osci_detector": "Oscillation Detector",
   "block.redstoneflightcontrolset.pwmer": "PWMer",
   "block.redstoneflightcontrolset.pider": "PIDer",
@@ -67,6 +69,9 @@
   "screen.redstoneflightcontrolset.holc.invert_yes": "Inverted (HCLO)",
   "screen.redstoneflightcontrolset.holc.low": "Lower Bound",
   "screen.redstoneflightcontrolset.holc.high": "Higher Bound",
+  "screen.redstoneflightcontrolset.mixer.wl": "Left Input Weight (x0.01)",
+  "screen.redstoneflightcontrolset.mixer.wr": "Right Input Weight (x0.01)",
+  "screen.redstoneflightcontrolset.mixer.wb": "Back Input Weight (x0.01)",
 
   "screen.redstoneflightcontrolset.rs_output_tip": "Adjust signal output. \nRS<0, if supported, will only output to nearby blocks from this mod.",
   "screen.redstoneflightcontrolset.rs_maxo_tip": "Maximum value this block can output. \nWill output in range [-this, this]",
@@ -89,10 +94,13 @@
   "screen.redstoneflightcontrolset.holc.invert_tip": "Whether it'll be high-open-low-close or high-close-low-open.",
   "screen.redstoneflightcontrolset.holc.low_tip": "If back input < this value, will turn on.",
   "screen.redstoneflightcontrolset.holc.high_tip": "If back input >= this value, will turn off.",
+  "screen.redstoneflightcontrolset.mixer.wl_tip": "Weight of left input. The real value is this * 0.01.",
+  "screen.redstoneflightcontrolset.mixer.wr_tip": "Weight of right input. The real value is this * 0.01.",
+  "screen.redstoneflightcontrolset.mixer.wb_tip": "Weight of back input. The real value is this * 0.01.",
 
   "item.redstoneflightcontrolset.shiftit": "Hold [Shift] for help...",
   "item.redstoneflightcontrolset.plier": "Plier",
-  "item.redstoneflightcontrolset.plier.detail": "It's a §o*wrench*§r. \nShift+RC §o*crunchs*§r anything that has 0<hardness<1, also some functional blocks.",
+  "item.redstoneflightcontrolset.plier.detail": "It's a §o*wrench*§r. \nShift+RC §o*crunchs*§r anything that has 0<hardness<1, plus some functional blocks, also living entities.",
   "item.redstoneflightcontrolset.add_minuser.detail": "Output back+(+sides)-(-sides) to front",
   "item.redstoneflightcontrolset.analog_met.detail": "Output configurable [-15,15] RS signal. \nShift+RC to open config menu.",
   "item.redstoneflightcontrolset.comm_shift_paired_output.detail": "Paired output that accepts COMMON shift signal to its outputs. \nCommon shift accepted from top, bottom and back, w.r.p their labels. \ne.g. Input 5 would output [5,0] on Paired Output, adding 2 to top would output [7,2]",
@@ -104,6 +112,8 @@
   "item.redstoneflightcontrolset.half_adder.detail": "Four-Adder except not accepting sides. Useful in compact circuits.",
   "item.redstoneflightcontrolset.half_minuser.detail": "Four-Minuser except not accecpting sides. Useful in compact circuits.",
   "item.redstoneflightcontrolset.holc.detail": "Outputs signal when back input is lower than lower bound, turn off when higher than higher bound. Exactly like an AC controller would do.\nShift+RC to config stuff.",
+  "item.redstoneflightcontrolset.mixer.detail": "Multiply and mix (add) input signal from back, left and right and output to front. \nMultiplyer is set via Shift+RC menu.",
+  "item.redstoneflightcontrolset.mosfet.detail": "Outputs back signal when top signal >0. Can rotate to read side as gate.",
   "item.redstoneflightcontrolset.osci_detector.detail": "Outputs a pulse once the input singal have crossed zero for two times (i.e. is oscillating). \nShift+RC to config deadZone & output power",
   "item.redstoneflightcontrolset.pwmer.detail": "Output PWM between back_input-1 and back_input. \nSide signal determines duty cycle, 0 be all back_input-1 and 15 be all back_input. \nSide does NOT support negative redstone.",
   "item.redstoneflightcontrolset.pider.detail": "Output PWMed PID signal based on history of back_input. \nShift+RC to open config menu. \nSee menu for details.",
@@ -114,7 +124,7 @@
   "item.redstoneflightcontrolset.signal_passer.detail": "Basically nagative-able redstone for this mod. \nCan ONLY transmit signal in a strait line. \nCan pass signal in 3-directions at the same time. \nBe aware connecting to a vanilla redstone can lead to signal lock.",
   "item.redstoneflightcontrolset.siner.detail": "[IN DEV, MAY NOT WORK] \nInputs: \n\tBack: Combined-signal (S-block) WASD control \n\tLeft: Navigator\/Combined-signal phase vector \n\tRight: Common shift data \nConfigurable (Shift+RC): \n\tPhase shift \nOutput: \n\tTo front: combined four-blade angle signal. \n\tNeeds S-Output + 4x Paired Outputs to decode. \nHas a mirrored version that has left and right flipped.",
   "item.redstoneflightcontrolset.siner_mirrored.detail": "[IN DEV, MAY NOT WORK] \nHelicopter Brain but left and right function flipped. Note the phase vector reading is flipped too.",
-  "item.redstoneflightcontrolset.siner_out.detail": "[COMPAIBLE INPUT IN DEV] \nOutput for Helicopter Brain. Suggested usage: put in a row, fron to back of your craft: Gimble Sensor, S-PIDer, <S-Paired Input,> Helicopter Brain, this*2. \nFirst one outputs positive signals of four blades, second one outputs negative. \nWhich blade is labeled on the texture.",
+  "item.redstoneflightcontrolset.siner_out.detail": "[COMPATIBLE INPUT IN DEV] \nOutput for Helicopter Brain. Suggested usage: put in a row, fron to back of your craft: Gimble Sensor, S-PIDer, <S-Paired Input,> Helicopter Brain, this*2. \nFirst one outputs positive signals of four blades, second one outputs negative. \nWhich blade is labeled on the texture.",
   "item.redstoneflightcontrolset.soutput.detail": "Direct WASD output for S-PIDer. Takes S-PIDer siganl from input and output to WASD sides. \nWhen this is put input-facing the FRONT of your ship, the output should be just right of what the face label says.",
   "item.redstoneflightcontrolset.soutputv.detail": "Variant of S-Output that swaps bottom to back so you don't have to dig a hole on the ground.",
   "item.redstoneflightcontrolset.scommon_input.detail": "Takes in normal RS signal and output packaged common shift signal used in S-serie blocks. Might be useful for quadcopters. \nIf a combined signal is passed in from back, will properly add them up.",
@@ -128,5 +138,8 @@
   "redstoneflightcontrolset.configuration.section.redstoneflightcontrolset.common.toml.title": "RedstoneFlightControlSet Configs",
   "config.redstoneflightcontrolset.bgc": "Color for menu background (Hex alpha-R-G-B each 2 digits). Default 0xFF616161.",
   "config.redstoneflightcontrolset.bdc": "Color for menu border. Default 0xFF878787.",
-  "config.redstoneflightcontrolset.spc": "Color for menu split line. Default 0xFF727272."
+  "config.redstoneflightcontrolset.spc": "Color for menu split line. Default 0xFF727272.",
+
+  "error.redstoneflightcontrolset.1": "The block at ",
+  "error.redstoneflightcontrolset.2": " is errored out! The block is now suspended to prevent further crashes. If you could trigger this again by repeating what have been done to a freshly placed block, please report to RSFC github: https://github.com/Yinhe2332767/Redstone-Flight-Control-Set."
 }

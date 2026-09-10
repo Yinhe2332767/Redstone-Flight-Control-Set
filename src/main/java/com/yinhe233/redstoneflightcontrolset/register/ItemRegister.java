@@ -86,6 +86,18 @@ public class ItemRegister {
                         BlockRegister.HOLC
                 );
 
+        public static final DeferredItem<BlockItem> MIXER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "mixer",
+                        BlockRegister.MIXER
+                );
+
+        public static final DeferredItem<BlockItem> MOSFET_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "mosfet",
+                        BlockRegister.MOSFET
+                );
+
         public static final DeferredItem<BlockItem> OSCI_DETECTOR_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "osci_detector",

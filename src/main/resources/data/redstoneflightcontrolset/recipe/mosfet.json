@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": { "tag": "c:stones" },
+    "R": { "item": "minecraft:repeater" },
+    "T": { "item": "minecraft:redstone_torch" }
+  },
+  "pattern": [
+    " C ",
+    "RR ",
+    "TR "
+  ],
+  "result": {
+    "count": 4,
+    "id": "redstoneflightcontrolset:mosfet"
+  }
+}

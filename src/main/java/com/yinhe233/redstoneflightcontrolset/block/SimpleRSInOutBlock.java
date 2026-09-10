@@ -2,6 +2,7 @@ package com.yinhe233.redstoneflightcontrolset.block;
 
 import java.util.List;
 
+import com.yinhe233.redstoneflightcontrolset.RSFCConfig;
 import com.yinhe233.redstoneflightcontrolset.block_entity.SimpleRSInOutBlockEntity;
 import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
 
@@ -67,7 +68,8 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
 
     @Override
     public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(level.isClientSide){return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;}
+        if(level.isClientSide) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(RSFCConfig.onBlackList(stack)) return ItemInteractionResult.SUCCESS;
         if(stack.is(Tags.Items.TOOLS_WRENCH)){
             if(player.isShiftKeyDown()){ // Just in case some other mod could bypass the default action...
                 level.destroyBlock(pos, true, player); 

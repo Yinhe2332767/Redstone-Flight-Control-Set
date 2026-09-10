@@ -82,18 +82,17 @@ public abstract class SignalFullBlock extends SimpleRSInOutBlock{
         return state.setValue(NORM, DirectionHelper.rotate(state.getValue(NORM), axis));
     }
 
-    private BlockState doubleRotNorm(BlockState state){
-        Direction axis = state.getValue(FACING);
-        return rotNorm(rotNorm(state, axis),axis);
-    }
+    // private BlockState doubleRotNorm(BlockState state){
+    //     Direction axis = state.getValue(FACING);
+    //     return rotNorm(rotNorm(state, axis),axis);
+    // }
 
     @Override
-    public BlockState rotate(BlockState state, Rotation rot) {
-        return switch(rot){
-            case Rotation.CLOCKWISE_90 -> rotNorm(state, state.getValue(FACING)); 
-            case Rotation.CLOCKWISE_180 -> doubleRotNorm(state); 
-            default -> rotNorm(state, state.getValue(FACING).getOpposite());
-        };
+    public BlockState rotate(BlockState state, Rotation rot) { //Suspected problem in prev one. Not used anyway. 
+        if (state == null || rot == null) return state; 
+        Direction rd = rot.rotate(state.getValue(FACING));
+        if (rd == null) return state; 
+        return state.setValue(FACING, rd);
     }
 
     @Override

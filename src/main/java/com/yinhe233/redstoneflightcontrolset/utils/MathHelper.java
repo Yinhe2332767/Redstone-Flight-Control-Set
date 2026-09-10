@@ -14,6 +14,14 @@ public class MathHelper {
         T,F,O
     }
 
+    /** Returns if at least one element in objs is null */
+    public static boolean hasNull(Object[] objs){
+        for (int i=0; i<objs.length; i++){
+            if(objs[i] == null) return true; 
+        }
+        return false; 
+    }
+
     public static double d2r(short deg){
         return ((double)deg) * Math.PI/180.0;
     }
