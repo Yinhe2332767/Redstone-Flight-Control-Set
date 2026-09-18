@@ -105,7 +105,7 @@ public class SliderWidget extends LabeledWidget {
         @Override
         protected void updateMessage() {
             int idx = intValue-min;
-            if(idx >= replaceMentMsg.length || replaceMentMsg[idx] == null){
+            if(idx < 0 || idx >= replaceMentMsg.length || replaceMentMsg[idx] == null){
                 setMessage(Component.literal(String.valueOf(intValue)));
             }else{
                 setMessage(replaceMentMsg[idx]);

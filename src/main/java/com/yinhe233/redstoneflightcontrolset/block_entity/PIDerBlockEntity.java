@@ -244,6 +244,7 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         tag.putBoolean("pid_left_tog", leftToggle);
         tag.putBoolean("pid_right_tog", rightToggle);
         tag.putShort("pid_shift", (short)shifter);
+        tag.putShort("pid_int_spd", MathHelper.packageIntoShort(this.input.getIntSpeed(), SPD_PACKAGE_SCALER));
     }
 
     @Override
@@ -252,6 +253,8 @@ public class PIDerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
         this.input.updateLevels(tag.getShort("pid_lvi"), tag.getShort("pid_lvd")); 
         this.input.loadFromIntArray(tag.getIntArray("pid_data"));
         this.input.changeDataCorrectionLimit(MathHelper.unpackFromShort(tag.getShort("pid_dcl"), PACKAGE_SCALER));
+        double spdt = MathHelper.unpackFromShort(tag.getShort("pid_int_spd"), SPD_PACKAGE_SCALER);
+        this.input.setIntSpeed(spdt==0 ? 1.0 : spdt);
         this.weights = MathHelper.unpackFromInts(tag.getIntArray("pid_weights"), W_PACKAGE_SCALER);
         this.maxo = (double)tag.getShort("pid_maxo");
         updateCaps(); 

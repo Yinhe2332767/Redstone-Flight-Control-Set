@@ -36,7 +36,7 @@ public class PIDerScreen extends BaseScreen<PIDerMenu> {
             RedstoneFlightControlSet.trans("screen","pider.d"), font, -320, 320, allData[2],
             RedstoneFlightControlSet.transr("screen","pider.d_tip")));
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen","pider.i_speed"), font, 0, 200, allData[0], 
+            RedstoneFlightControlSet.trans("screen","pider.i_speed"), font, 1, 200, allData[0], 
             RedstoneFlightControlSet.transr("screen","pider.i_speed_tip")));
         int brkPt = 0; 
         for(SliderWidget sd : local_sliders){
