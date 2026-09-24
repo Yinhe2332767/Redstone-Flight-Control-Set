@@ -1,0 +1,27 @@
+{
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": {
+    "particle": "redstoneflightcontrolset:block/mosfet_gate",
+    "front": "redstoneflightcontrolset:block/ad_out",
+    "back": "redstoneflightcontrolset:block/ad_in",
+    "left": "redstoneflightcontrolset:block/ad_wall",
+    "right": "redstoneflightcontrolset:block/ad_wall",
+    "up": "redstoneflightcontrolset:block/mosfet_gate",
+    "bottom": "redstoneflightcontrolset:block/ad_wall"
+  },
+  "elements": [
+    {
+      "from": [0,0,0],
+      "to": [16,16,16],
+      "faces": {
+        "north": {"texture": "#front", "rotation":270},
+        "south": {"texture": "#left", "rotation":90},
+        "east": {"texture": "#up", "rotation":90},
+        "west": {"texture": "#bottom", "rotation":90},
+        "up": {"texture": "#back", "rotation":90},
+        "down": {"texture": "#right", "rotation":90}
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:mosfetl" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:mosfetr"
+  }
+}
