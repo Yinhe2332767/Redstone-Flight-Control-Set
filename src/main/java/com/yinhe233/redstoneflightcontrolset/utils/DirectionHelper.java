@@ -1,5 +1,8 @@
 package com.yinhe233.redstoneflightcontrolset.utils;
 
+import java.util.Random;
+
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper.TriState;
 
 import net.minecraft.core.Direction;
@@ -11,6 +14,12 @@ public class DirectionHelper {
     public static final Direction NY = Direction.DOWN;
     public static final Direction Z = Direction.SOUTH; //Note because of this z flip in Minecraft, cross in some cases will rotate in CCW
     public static final Direction NZ = Direction.NORTH;
+    private static final Random RND = new Random(); 
+    private static final Direction[] ALL_DIRS = {
+        Direction.UP, Direction.DOWN, 
+        Direction.NORTH, Direction.SOUTH, 
+        Direction.WEST, Direction.EAST
+    };
 
     public static Direction fakeCross(Direction a1, Direction a2){
         int[] v1 = toVec(a1); 
@@ -71,9 +80,29 @@ public class DirectionHelper {
         };
     }
 
+    /** Simple parallel checker returning boolean */
+    public static boolean isParallel(Direction d1, Direction d2){
+        return parallelChecker(d1, d2) != TriState.F; 
+    }
+
     /** Rotates dir around axis for 90 deg. Rotation direction follows right-hand-rule. */
     public static Direction rotate(Direction dir, Direction axis){
         if(parallelChecker(dir, axis) != TriState.F) return dir; 
         return fakeCross(dir, axis); //Remember, Minecraft, flipped
     }
+    
+    /** Returns a random direction that is not parallel to the given direction. */
+    public static Direction rndDirNotPara(Direction that){
+        if(that == null) return null; 
+        int which = RND.nextInt(4);
+        int ct = 0;
+        for(int i=0; i<6; i++){
+            if(isParallel(that, ALL_DIRS[i])) continue;
+            if(ct==which) return ALL_DIRS[i]; 
+            ct++; 
+        }
+        RedstoneFlightControlSet.LOGGER.atDebug().log("Wow how did you reach this? input = "+that );
+        return null; // Should never reach
+    }
+
 }

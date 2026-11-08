@@ -35,8 +35,12 @@ public class PWMOut {
         this.target = newTarget; 
     }
 
+    public double getTarget(){
+        return this.target;
+    }
+
     public int getOutput(){
-        int out = (int)this.target;
+        int out = (int)Math.floor(this.target);
         if(this.logger > 0){
             out += 1;
         }

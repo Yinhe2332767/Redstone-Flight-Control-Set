@@ -32,6 +32,24 @@ public class ItemRegister {
                         BlockRegister.ANALOG_MET
                 );
 
+        public static final DeferredItem<BlockItem> BIRDER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "birder",
+                        BlockRegister.BIRDER
+                );
+
+        public static final DeferredItem<BlockItem> CROSS_BIRDER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "cross_birder",
+                        BlockRegister.CROSS_BIRDER
+                );
+
+        public static final DeferredItem<BlockItem> SBIRDER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "sbirder",
+                        BlockRegister.SBIRDER
+                );
+
         public static final DeferredItem<BlockItem> COMM_SHIFT_PAIRED_OUTPUT_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "comm_shift_paired_output",
@@ -92,10 +110,34 @@ public class ItemRegister {
                         BlockRegister.MIXER
                 );
 
+        public static final DeferredItem<BlockItem> SMIXER_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "smixer",
+                        BlockRegister.SMIXER
+                );
+
         public static final DeferredItem<BlockItem> MOSFET_ITEM =
                 ITEMS.registerSimpleBlockItem(
                         "mosfet",
                         BlockRegister.MOSFET
+                );
+
+        public static final DeferredItem<BlockItem> MOSFETL_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "mosfetl",
+                        BlockRegister.MOSFETL
+                );
+
+        public static final DeferredItem<BlockItem> MOSFETR_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "mosfetr",
+                        BlockRegister.MOSFETR
+                );
+
+        public static final DeferredItem<BlockItem> MOSFETD_ITEM =
+                ITEMS.registerSimpleBlockItem(
+                        "mosfetd",
+                        BlockRegister.MOSFETD
                 );
 
         public static final DeferredItem<BlockItem> OSCI_DETECTOR_ITEM =

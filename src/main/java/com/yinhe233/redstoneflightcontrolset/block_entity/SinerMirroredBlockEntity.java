@@ -22,9 +22,4 @@ public class SinerMirroredBlockEntity extends SinerBlockEntity{
     public Direction[] getDirs(Direction facing, Direction norm) {
         return (Direction[]) MathHelper.swap(super.getDirs(facing, norm), 1, 2);
     }
-
-    @Override
-    public int processSignal(int back, int left, int right){
-        return super.processSignal(back, right, left);
-    }
 }

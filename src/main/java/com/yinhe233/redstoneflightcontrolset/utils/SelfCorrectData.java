@@ -29,9 +29,13 @@ public class SelfCorrectData extends DerivAndInt{
     private double cyclePTm = cyclingMin+cyclingPeriod*cyclePredTol;
     private double cyclePTM = cyclingMax-cyclingPeriod*cyclePredTol;
 
-    public SelfCorrectData(int intLevels, int derivLevels, double dataCorrectionLimit){
-        super(intLevels, derivLevels);
+    public SelfCorrectData(int intLevels, int derivLevels, double dataCorrectionLimit, boolean smartInt){
+        super(intLevels, derivLevels, smartInt);
         this.dataCorrectionLimit = dataCorrectionLimit;
+    }
+
+    public SelfCorrectData(int intLevels, int derivLevels, double dataCorrectionLimit){
+        this(intLevels, derivLevels, dataCorrectionLimit, false);
     }
 
     public SelfCorrectData(int intLevels, int derivLevels){
@@ -48,12 +52,7 @@ public class SelfCorrectData extends DerivAndInt{
 
     @Override
     public void loadData(double newData, double dt){
-        super.loadData(this.correctData(Math.clamp(newData, cyclingMin, cyclingMax), dt), dt);
-    }
-
-    @Override
-    public void loadData(int newData, double dt){
-        this.loadData((double)newData, dt);
+        super.loadData(this.correctData(Math.clamp(newData, cyclingMin, cyclingMax), dt), newData, dt);
     }
 
     private double correctData(double newData, double dt){ // Attempt to correct input data using derivatives. Also "corrects" derivatives along the way
@@ -91,12 +90,12 @@ public class SelfCorrectData extends DerivAndInt{
         for(int i=this.allData.length-2; i>this.intLevels; i--){
             dd += this.allData[i]; 
             dd *= dt;
-            this.allData[i] = limTo(this.allData[i] + scaleToDCL(dd), derivCap); 
+            this.allData[i] = MathHelper.limTo(this.allData[i] + scaleToDCL(dd), derivCap); 
         }
         return dd;
     }
 
-    public void changeDataCorrectionLimit(double newLim){
+    public void setDataCorrectionLimit(double newLim){
         this.dataCorrectionLimit = newLim;
     }
     public double getDataCorrectionLimit(){return this.dataCorrectionLimit;}

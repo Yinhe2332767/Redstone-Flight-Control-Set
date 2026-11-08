@@ -33,7 +33,6 @@ public class SliderAndInputWidget extends SliderWidget { //WIP. Still have probl
         editBox.setValue(String.valueOf(value));
     }
 
-    // 🔥 同步位置和尺寸
     @Override
     public void setPosition(int x, int y) {
         super.setPosition(x, y);

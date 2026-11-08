@@ -37,6 +37,20 @@ public class MathHelper {
         return arr;
     }
 
+    public static double limTo(double num, double lim){
+        if(num > lim) return lim; 
+        if(num < -lim) return -lim; 
+        return num;
+    }
+
+    /** Lims num to at least +-lim. e.g. atLeast(-1e-7,1e-6) -> -1e-6. If num==0, returns lim.*/
+    public static double atLeast(double num, double lim){
+        double lima = Math.abs(lim);
+        if (num>0) return Math.max(num, lima); 
+        else if (num<0) return Math.min(num, -lima); 
+        else return lim;
+    }
+
     /** Adds a+b but cycles in [min, max)*/
     public static double circularAdd(double a, double b, double min, double max){
         double raw = a+b; 
@@ -48,6 +62,21 @@ public class MathHelper {
 
     public static double circularAdd(double a, double b, double max){
         return circularAdd(a, b, 0, max); 
+    }
+
+    public static double in2pi(double a){
+        return circularAdd(a, 0, 2*Math.PI); 
+    }
+
+    public static double circularMinus(double a, double b, double min, double max, double tol){
+        double aInR = circularAdd(a, 0, min, max); 
+        double bInR = circularAdd(b, 0, min, max); 
+        if(aInR > bInR - tol && aInR < bInR + tol) return 0; 
+        return aInR > bInR ? aInR - bInR : aInR-min + max-bInR; 
+    }
+
+    public static double circularMinus(double a, double b, double max){
+        return circularMinus(a, b, 0, max, 1e-6);
     }
 
     /** Clear out 0xs and end spaces from ori */
@@ -100,7 +129,7 @@ public class MathHelper {
     /** 
      * Compresses int array into one integer by shifting digits+1 forward. Each int uses digits+1 bits.
      * Minus sign is encoded by forming 2's complement at n*(digits+1) bit. 
-     * Encodes lower-bits to higher-bits. 
+     * Encodes lower-bits to higher-bits. (so [int0,int1,...,intn] -> [intn<<(n-1)*digits + int(n-1)<<(n-1*digits) + ... + int1<<digits + int0])
      * Note it is ASSUMED that digits can fully store anyone of abs(btm) and abs(top). This is NOT checked and overflow bits will simply be discarded.
      * */
     public static int compressInt(int[] raw, int digits){
@@ -120,10 +149,11 @@ public class MathHelper {
         return rst; 
     }
 
-    /** 2 args shortcut */
+    /** Use compressInt(int[] raw, int digits) instead to avoid confusion. */
+    @Deprecated 
     public static int compressInt(int top, int btm, int digits){ return compressInt(new int[] {btm, top}, digits);} 
 
-    /** The reverse operation of compressInt. Shares the same assumptions. Returns {top, btm}*/
+    /** The reverse operation of compressInt. Shares the same assumptions. [intn<<(n-1)*digits + int(n-1)<<(n-1*digits) + ... + int1<<digits + int0] -> [int0,int1,...,intn]*/
     public static int[] uncompressInt(int compressed, int digits, int expectedInts){
         if(!digitsErrorLogged && (digits <= 0 || digits > 32/expectedInts)){
             RedstoneFlightControlSet.LOGGER.error(

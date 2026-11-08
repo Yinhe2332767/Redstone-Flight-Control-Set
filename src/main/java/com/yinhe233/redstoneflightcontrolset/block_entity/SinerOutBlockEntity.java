@@ -1,5 +1,6 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 // import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
@@ -46,9 +47,9 @@ public class SinerOutBlockEntity extends SignalFullBlockEntity{
     public int[] processSignal(int front, int left, int right, int back, int up, int down) { //up<->w_blade, left<->d_blade
         int[] bb = new int[4]; 
         if(back != 0){ //wasd_blade
-            bb = MathHelper.uncompressInt(back, 4,4);
+            bb = MathHelper.uncompressInt(back, RedstoneFlightControlSet.S_DIGITS, 4);
         }
-        return new int[] {MathHelper.compressInt(new int[] {-bb[0], -bb[1], -bb[2], -bb[3]}, 4), 
+        return new int[] {MathHelper.compressInt(new int[] {-bb[0], -bb[1], -bb[2], -bb[3]}, RedstoneFlightControlSet.S_DIGITS), 
             Math.max(0,bb[3]), 
             Math.max(0,bb[1]), 
             0, 

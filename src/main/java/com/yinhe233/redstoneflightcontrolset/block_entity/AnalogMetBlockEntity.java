@@ -24,6 +24,11 @@ public class AnalogMetBlockEntity extends SignalProcessorBlockEntity implements 
         return updateOutputRaw(tickTime); 
     }
 
+    @Override //Bridge older versions
+    protected void wrongRotation(){
+        correctRotation();
+    }
+
     @Override
     public void setAll(short[] data) {
         if(data == null || data.length < 1) return; 

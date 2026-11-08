@@ -1,5 +1,6 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 
@@ -18,7 +19,7 @@ public class SOutputBlockEntity extends PairedOutputBlockEntity{
 
     @Override //up-w, left-d, right-a, down-s
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {
-        int[] sigs = MathHelper.uncompressInt(back, 4, 3);
+        int[] sigs = MathHelper.uncompressInt(back, RedstoneFlightControlSet.S_DIGITS, 3);
         int sigWS = sigs[0]; 
         int sigAD = sigs[1]; 
         int sigCm = sigs[2];

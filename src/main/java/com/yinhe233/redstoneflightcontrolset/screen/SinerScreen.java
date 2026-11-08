@@ -33,7 +33,7 @@ public class SinerScreen extends BaseScreen<SinerMenu>{
             RedstoneFlightControlSet.transr("screen", "rs_maxo_tip"))
         );
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen", "siner.otherway"), font, 0, 1, allData[0], 
+            RedstoneFlightControlSet.trans("screen", "siner.otherway"), font, 0, 1, allData[2], 
             RedstoneFlightControlSet.transr("screen", "siner.otherway_tip"))
         );
         local_sliders.get(local_sliders.size()-1).setReplacementMsg(new Component[] {

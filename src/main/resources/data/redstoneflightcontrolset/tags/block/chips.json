@@ -9,6 +9,10 @@
     "redstoneflightcontrolset:spider",
     "redstoneflightcontrolset:siner",
     "redstoneflightcontrolset:siner_mirrored",
-    "redstoneflightcontrolset:mixer"
+    "redstoneflightcontrolset:mixer",
+    "redstoneflightcontrolset:smixer",
+    "redstoneflightcontrolset:birder",
+    "redstoneflightcontrolset:cross_birder",
+    "redstoneflightcontrolset:sbirder"
   ]
 }

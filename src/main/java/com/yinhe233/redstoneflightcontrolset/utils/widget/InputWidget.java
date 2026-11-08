@@ -34,7 +34,6 @@ public class InputWidget extends LabeledWidget { //Limit may not work as you'd t
         }
     }
 
-    // 🔥 同步位置
     @Override
     public void setPosition(int x, int y) {
         super.setPosition(x, y);
@@ -42,7 +41,6 @@ public class InputWidget extends LabeledWidget { //Limit may not work as you'd t
         editBox.setY(y + 12);
     }
 
-    // 🔥 同步尺寸
     @Override
     public void setWidth(int width) {
         super.setWidth(width);

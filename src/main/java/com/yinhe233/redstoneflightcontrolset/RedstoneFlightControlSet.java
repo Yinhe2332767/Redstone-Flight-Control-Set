@@ -28,6 +28,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class RedstoneFlightControlSet {
     public static final String MOD_ID = "redstoneflightcontrolset";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final int S_DIGITS = 5;
 
     public RedstoneFlightControlSet(IEventBus bus, ModContainer container) {
         BlockRegister.BLOCKS.register(bus);
@@ -61,6 +62,7 @@ public class RedstoneFlightControlSet {
         event.register(MenuRegister.HOLC_MENU.get(), HOLCScreen::new);
         event.register(MenuRegister.SINER_MENU.get(), SinerScreen::new);
         event.register(MenuRegister.MIXER_MENU.get(), MixerScreen::new);
+        // event.register(MenuRegister.BIRDER_MENU.get(), BirderScreen::new);
     }
 
     private void registerPacket(final RegisterPayloadHandlersEvent event) {  

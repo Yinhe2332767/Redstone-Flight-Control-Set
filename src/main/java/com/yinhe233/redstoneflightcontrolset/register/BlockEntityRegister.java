@@ -28,6 +28,30 @@ public class BlockEntityRegister {
                         ).build(null)
                 );
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BirderBlockEntity>> BIRDER_BE =
+                BLOCK_ENTITIES.register("birder_be", () ->
+                        BlockEntityType.Builder.of(
+                                BirderBlockEntity::new,
+                                BlockRegister.BIRDER.get()
+                        ).build(null)
+                );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrossBirderBlockEntity>> CROSS_BIRDER_BE =
+                BLOCK_ENTITIES.register("cross_birder_be", () ->
+                        BlockEntityType.Builder.of(
+                                CrossBirderBlockEntity::new,
+                                BlockRegister.CROSS_BIRDER.get()
+                        ).build(null)
+                );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SBirderBlockEntity>> SBIRDER_BE =
+                BLOCK_ENTITIES.register("sbirder_be", () ->
+                        BlockEntityType.Builder.of(
+                                SBirderBlockEntity::new,
+                                BlockRegister.SBIRDER.get()
+                        ).build(null)
+                );
+
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CommonShiftPairedOutputBlockEntity>> COMM_SHIFT_PAIRED_OUTPUT_BE =
                 BLOCK_ENTITIES.register("comm_shift_paired_output", () ->
                         BlockEntityType.Builder.of(
@@ -108,12 +132,43 @@ public class BlockEntityRegister {
                         ).build(null)
                 );
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SMixerBlockEntity>> SMIXER_BE =
+                BLOCK_ENTITIES.register("smixer_be", () ->
+                        BlockEntityType.Builder.of(
+                                SMixerBlockEntity::new,
+                                BlockRegister.SMIXER.get()
+                        ).build(null)
+                );
 
         public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MOSFETBlockEntity>> MOSFET_BE =
                 BLOCK_ENTITIES.register("mosfet_be", () ->
                         BlockEntityType.Builder.of(
                                 MOSFETBlockEntity::new,
                                 BlockRegister.MOSFET.get()
+                        ).build(null)
+                );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MOSFETLBlockEntity>> MOSFETL_BE =
+                BLOCK_ENTITIES.register("mosfetl_be", () ->
+                        BlockEntityType.Builder.of(
+                                MOSFETLBlockEntity::new,
+                                BlockRegister.MOSFETL.get()
+                        ).build(null)
+                );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MOSFETRBlockEntity>> MOSFETR_BE =
+                BLOCK_ENTITIES.register("mosfetr_be", () ->
+                        BlockEntityType.Builder.of(
+                                MOSFETRBlockEntity::new,
+                                BlockRegister.MOSFETR.get()
+                        ).build(null)
+                );
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MOSFETDBlockEntity>> MOSFETD_BE =
+                BLOCK_ENTITIES.register("mosfetd_be", () ->
+                        BlockEntityType.Builder.of(
+                                MOSFETDBlockEntity::new,
+                                BlockRegister.MOSFETD.get()
                         ).build(null)
                 );
 

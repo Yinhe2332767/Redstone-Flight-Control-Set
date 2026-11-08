@@ -1,8 +1,5 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
-
-import com.yinhe233.redstoneflightcontrolset.block.SignalFullBlock;
-import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
-import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
+// import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,41 +13,6 @@ public abstract class SignalFullBlockEntity extends SimpleRSInOutBlockEntity{
     
     public SignalFullBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state); 
-    }
-
-    /** Returns directions in {front, left, right, back, up, down} */
-    @Override 
-    public Direction[] getDirs(Direction facing, Direction norm){
-        if (errored) return new Direction[6];
-        return new Direction[] {
-            facing, 
-            DirectionHelper.fakeCross(norm, facing), 
-            DirectionHelper.fakeCross(facing, norm), 
-            facing.getOpposite(),
-            norm, 
-            norm.getOpposite()
-        };
-    }
-
-    @Override 
-    public void updateDirs(){
-        if (errored) return; 
-        BlockState selfState = this.getBlockState();
-        if (selfState == null) {
-            raiseError();
-            return;
-        }
-        Direction facing = selfState.getValue(SignalFullBlock.FACING);
-        Direction norm = selfState.getValue(SignalFullBlock.NORM);
-        if (MathHelper.hasNull(new Object[] {facing, norm})) {
-            raiseError();
-            return;
-        }
-        this.dirs = getDirs(facing, norm); 
-        this.dir2Index.clear();
-        for(int i=0; i<this.dirs.length; i++){
-            this.dir2Index.put(this.dirs[i], i);
-        }
     }
 
     protected boolean hasSigChanged(int[] newSig){

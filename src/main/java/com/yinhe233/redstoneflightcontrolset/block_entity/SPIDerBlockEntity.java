@@ -1,7 +1,9 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
+// import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -10,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.HolderLookup.Provider;
 
 public class SPIDerBlockEntity extends CrossPIDerBlockEntity{
-    // private CrossPIDerBlockEntity cpid2 = new CrossPIDerBlockEntity(getBlockPos(), getBlockState());
     private CrossPIDerBlockEntity cpid2;
 
     public SPIDerBlockEntity(BlockPos pos, BlockState state) {
@@ -19,28 +20,30 @@ public class SPIDerBlockEntity extends CrossPIDerBlockEntity{
 
     public SPIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){
         super(type, pos, state);
-        cpid2 = new CrossPIDerBlockEntity(BlockEntityRegister.SPIDER_BE.get(), pos, state, true);
+        cpid2 = new CrossPIDerBlockEntity(type, pos, state, true);
     }
 
     @Override //{front, left, right, back, up, down} -> neighbor's, to dir of this {front, back, left, right}
     protected int[] getInputs(){
         int[] signals = new int[6]; 
         BlockPos back = this.neighbors[3]; 
-        signals[0] = getNeighborOutput(back, this.dirs[0]);
-        signals[1] = getNeighborOutput(back, this.dirs[3]);
+        signals[0] = getSNeighborOutput(back, this.dirs[0], 
+            this.dirs[3], this.dirs[0],
+            this.dirs[2], this.dirs[1]
+        );
         signals[2] = getNeighborOutput(this.neighbors[1], this.dirs[2]);
         signals[3] = getNeighborOutput(this.neighbors[2], this.dirs[1]);
-        signals[4] = getNeighborOutput(back, this.dirs[1]); 
-        signals[5] = getNeighborOutput(back, this.dirs[2]); 
         return signals;
     }
 
     @Override
     protected int realProcessSignal(int[] inputs){
-        return MathHelper.compressInt(
-            cpid2.processSignal(inputs[5]-inputs[4], inputs[2], inputs[3]), 
-            super.processSignal(inputs[1]-inputs[0], inputs[2], inputs[3]), 
-        4); 
+        int[] wasd = MathHelper.uncompressInt(inputs[0], RedstoneFlightControlSet.S_DIGITS);
+        return MathHelper.compressInt(new int[] {
+            super.processSignal(wasd[0], inputs[2], inputs[3]), 
+            cpid2.processSignal(wasd[1], inputs[2], inputs[3])
+        },
+        RedstoneFlightControlSet.S_DIGITS); 
     }
 
     @Override

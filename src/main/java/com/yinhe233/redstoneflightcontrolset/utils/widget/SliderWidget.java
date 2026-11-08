@@ -25,7 +25,6 @@ public class SliderWidget extends LabeledWidget {
         slider.setValue(value);
     }
 
-    // 🔥 同步位置和尺寸
     @Override
     public void setPosition(int x, int y) {
         super.setPosition(x, y);

@@ -12,15 +12,23 @@ public class DerivAndInt {
     double derivCap = 40; // In the ideal case, weights should be designed so this is effectively non-existent
     boolean noIntWhenShrinking = false; //feature reserved for tests
     double intSpeed = 1; 
+    double lastInput = 0; 
+    double lastInputed = 0;
+    double ddecay = 0.9;
+
+    public DerivAndInt(int intLevels, int derivLevels, boolean smartInt){
+        this.intLevels = (short)intLevels; 
+        this.derivLevels = (short)derivLevels;
+        this.initAllData();
+        this.noIntWhenShrinking = smartInt;
+    }
 
     /**
      * Specifies how many level of integrals and derivatives you want
      * @param derivLevels
      */
     public DerivAndInt(int intLevels, int derivLevels){
-        this.intLevels = (short)intLevels; 
-        this.derivLevels = (short)derivLevels;
-        this.initAllData();
+        this(intLevels, derivLevels, false);
     }
 
     /**
@@ -47,18 +55,18 @@ public class DerivAndInt {
      * @param dt time since last load (IN GAME. usually 1 tick)
      */
     public void loadData(double newData, double dt){
-        this.updateDerivs(newData, dt);
-        this.updateInts(newData, dt);
-        this.updateData(newData);
+        this.loadData(newData, newData, dt);
     }
-
-    /** int overload for convinence */
-    public void loadData(int newData, double dt){
+    
+    /** For self-correction but leave derivs untouched. Raw data should be used for newDataForDeriv */
+    public void loadData(double newData, double newDataForDeriv, double dt){
         if(dt <= 1e-4){ // Should never be used but prevents sigularity/negative time
             this.setDataOnly(newData);
             return;
         }
-        this.loadData((double)newData, dt);
+        this.updateDerivs(newDataForDeriv, dt);
+        this.updateInts(newData, dt);
+        this.updateData(newData);
     }
 
     private void updateData(double newData){
@@ -71,10 +79,10 @@ public class DerivAndInt {
             MathHelper.sameSign(newData, this.getData()) && 
             Math.abs(newData) < Math.abs(this.getData())) return; 
 
-        double buffer1 = limTo(this.integral(this.allData[this.intLevels-1], newData*intSpeed, dt), intCap);
+        double buffer1 = MathHelper.limTo(this.integral(this.allData[this.intLevels-1], newData*intSpeed, dt), intCap);
         double buffer2 = 0;
         for(int i=this.intLevels-1; i>0; i--){
-            buffer2 = limTo(this.integral(this.allData[i-1], buffer1, dt), intCap);
+            buffer2 = MathHelper.limTo(this.integral(this.allData[i-1], buffer1, dt), intCap);
             this.allData[i] = buffer1; 
             buffer1 = buffer2;
         }
@@ -82,15 +90,32 @@ public class DerivAndInt {
     }
 
     private void updateDerivs(double newData, double dt){
+        // debugerFc.ppl("newData",newData);
         if(this.derivLevels <= 0) return; 
-        double buffer1 = limTo(this.deriv(this.allData[this.intLevels], newData, dt), derivCap);
+        double diff = newData - this.lastInput;
+        this.lastInputed += dt; 
+        if(Math.abs(diff) < 1e-3){
+            decayDerivs();
+            // debugerFc.prtArr("allData",this.allData);
+            return;
+        }
+
+        double buffer1 = MathHelper.limTo(this.deriv(this.allData[this.intLevels], newData, this.lastInputed), derivCap);
         double buffer2 = 0;
         for(int i=this.intLevels+1; i<this.allData.length-1; i++){
-            buffer2 = limTo(this.deriv(this.allData[i], buffer1, dt), derivCap);
+            buffer2 = MathHelper.limTo(this.deriv(this.allData[i], buffer1, this.lastInputed), derivCap);
             this.allData[i-1] = buffer1; 
             buffer1 = buffer2;
         }
         this.allData[this.allData.length-1] = buffer1;
+        this.lastInput = newData; 
+        this.lastInputed = 0;
+    }
+
+    private void decayDerivs(){
+        for(int i=this.intLevels+1; i<this.allData.length; i++){
+            this.allData[i] *= this.ddecay;
+        }
     }
 
     public void updateLevels(int newIntLevel, int newDerivLevel){
@@ -128,6 +153,7 @@ public class DerivAndInt {
         if(this.derivLevels <= 0) return new double[0];
         double[] derivs = new double[this.derivLevels];
         System.arraycopy(this.allData, this.intLevels+1, derivs, 0, this.derivLevels);
+        // debugerFc.prtArr("derivs",derivs);
         return derivs;
     }
     /**
@@ -159,10 +185,9 @@ public class DerivAndInt {
      * @return
      */
     public double deriv(double y1, double y2, double dx){
-        // debugerFc.log("deriv y1", y1); 
-        // debugerFc.log("deriv y2", y2); 
-        // debugerFc.log("deriv dx", dx); 
-        return (y2-y1)/dx;
+        if (dx>0) return (y2-y1)/Math.max(dx,1e-6);
+        else if (dx<0) return (y2-y1)/Math.min(dx,-1e-6);
+        else return (y2-y1)/1e-6;
     }
 
     /**
@@ -180,11 +205,7 @@ public class DerivAndInt {
     public void setDataOnly(double newData){
         this.allData[intLevels] = newData;
     }
-    protected double limTo(double num, double lim){
-        if(num > lim) return lim; 
-        if(num < -lim) return -lim; 
-        return num;
-    }
+    
 
     public double getIntCap(){return this.intCap;}
     public void setIntCap(double newIntCap){this.intCap = newIntCap;}
@@ -194,4 +215,10 @@ public class DerivAndInt {
 
     public double getIntSpeed(){return this.intSpeed;}
     public void setIntSpeed(double newSpd){this.intSpeed = newSpd;}
+
+    public boolean getSmartInt(){return this.noIntWhenShrinking;}
+    public void setSmartInt(boolean isSmart){this.noIntWhenShrinking = isSmart;}
+
+    public double getDdecay(){return this.ddecay;}
+    public void setDdecay(double newDdcay){this.ddecay = newDdcay;}
 }

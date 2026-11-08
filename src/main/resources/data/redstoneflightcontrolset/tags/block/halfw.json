@@ -1,0 +1,16 @@
+{
+  "values": [
+    "redstoneflightcontrolset:signal_passer",
+    "redstoneflightcontrolset:mosfet",
+    "redstoneflightcontrolset:mosfetl",
+    "redstoneflightcontrolset:mosfetr",
+    "redstoneflightcontrolset:mosfetd",
+    "redstoneflightcontrolset:add_minuser",
+    "redstoneflightcontrolset:four_adder",
+    "redstoneflightcontrolset:four_minuser",
+    "redstoneflightcontrolset:half_add_minuser",
+    "redstoneflightcontrolset:half_adder",
+    "redstoneflightcontrolset:half_minuser",
+    "redstoneflightcontrolset:signal_diffuser"
+  ]
+}

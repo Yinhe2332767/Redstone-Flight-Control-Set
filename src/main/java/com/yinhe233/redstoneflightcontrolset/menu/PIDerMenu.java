@@ -20,13 +20,13 @@ public class PIDerMenu extends BaseMenu<PIDerBlockEntity>{
 
     @Override
     protected void loadDefaultData() {
-        this.data = new short[14];
+        this.data = new short[16];
     }
 
     @Override
     protected short[] getBEdata() {
         if(this.blockEntity instanceof PIDerBlockEntity be) return be.getAll();
-        return new short[14];
+        return new short[16];
     }
 
     // @Override

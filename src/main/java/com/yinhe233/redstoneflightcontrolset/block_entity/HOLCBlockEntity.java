@@ -68,7 +68,8 @@ public class HOLCBlockEntity extends SignalProcessorBlockEntity implements Menue
         this.inverted = data[1] > 0; 
         this.low = data[2]; 
         this.high = data[3]; 
-        sendBlockUpdated();
+        crackUpdateProtection();
+        updateOutput(1);
     }
 
     @Override

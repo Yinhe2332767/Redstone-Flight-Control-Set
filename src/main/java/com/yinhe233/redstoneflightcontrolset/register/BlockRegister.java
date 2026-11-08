@@ -17,6 +17,15 @@ public class BlockRegister {
         public static final DeferredBlock<AnalogMetBlock> ANALOG_MET =
                 BLOCKS.register("analog_met", () -> new AnalogMetBlock(AnalogMetBlock.BLOCK_PROPERTIES));
 
+        public static final DeferredBlock<BirderBlock> BIRDER =
+                BLOCKS.register("birder", () -> new BirderBlock(BirderBlock.BLOCK_PROPERTIES));
+        
+        public static final DeferredBlock<CrossBirderBlock> CROSS_BIRDER =
+                BLOCKS.register("cross_birder", () -> new CrossBirderBlock(CrossBirderBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<SBirderBlock> SBIRDER =
+                BLOCKS.register("sbirder", () -> new SBirderBlock(SBirderBlock.BLOCK_PROPERTIES));
+
         public static final DeferredBlock<CommonShiftPairedOutput> COMM_SHIFT_PAIRED_OUTPUT =
                 BLOCKS.register("comm_shift_paired_output", () -> new CommonShiftPairedOutput(CommonShiftPairedOutput.BLOCK_PROPERTIES));
 
@@ -46,9 +55,21 @@ public class BlockRegister {
 
         public static final DeferredBlock<MixerBlock> MIXER =
                 BLOCKS.register("mixer", () -> new MixerBlock(MixerBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<MixerBlock> SMIXER =
+                BLOCKS.register("smixer", () -> new SMixerBlock(SMixerBlock.BLOCK_PROPERTIES));
         
         public static final DeferredBlock<MOSFETBlock> MOSFET =
                 BLOCKS.register("mosfet", () -> new MOSFETBlock(MOSFETBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<MOSFETLBlock> MOSFETL =
+                BLOCKS.register("mosfetl", () -> new MOSFETLBlock(MOSFETLBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<MOSFETRBlock> MOSFETR =
+                BLOCKS.register("mosfetr", () -> new MOSFETRBlock(MOSFETRBlock.BLOCK_PROPERTIES));
+
+        public static final DeferredBlock<MOSFETDBlock> MOSFETD =
+                BLOCKS.register("mosfetd", () -> new MOSFETDBlock(MOSFETDBlock.BLOCK_PROPERTIES));
 
         public static final DeferredBlock<OscillationDetectorBlock> OSCI_DETECTOR =
                 BLOCKS.register("osci_detector", () -> new OscillationDetectorBlock(OscillationDetectorBlock.BLOCK_PROPERTIES));

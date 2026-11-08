@@ -25,17 +25,33 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.Tags;
 
 public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final DirectionProperty NORM = DirectionProperty.create(
+        "norm",
+        Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP, Direction.DOWN
+    );
+    public static BlockBehaviour.Properties BLOCK_PROPERTIES = BlockBehaviour.Properties.of()
+            .strength(0.5F)
+            .noOcclusion()
+            .isRedstoneConductor((s,l,p) -> false);
 
     public SimpleRSInOutBlock(Properties props) {
         super(props);
+        this.registerDefaultState(this.defaultBlockState()
+            .setValue(FACING, Direction.NORTH)
+            .setValue(NORM, Direction.UP)
+        );
     }
 
     protected SimpleMenuProvider getMenu(BlockEntity be){
@@ -48,7 +64,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide) return InteractionResult.PASS;
         if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof SimpleRSInOutBlockEntity abe) {
@@ -103,9 +119,7 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-        // 只在服务端执行
         if (level.isClientSide()) return;
-        // 检测方块是否还能存活（下方方块被破坏直接掉落）
         if (!this.canSurvive(state, level, pos)) {
             level.destroyBlock(pos, true);
             return;
@@ -131,7 +145,6 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock())) {
             level.updateNeighborsAt(pos, this);
-            // this.blks.remove(new BlockPosHasher(pos));
         }
         super.onRemove(state, level, pos, newState, moved);
     }
@@ -140,9 +153,13 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource) { 
         if (!(level.getBlockEntity(pos) instanceof SimpleRSInOutBlockEntity be)) return;
         boolean signalChanged = be.updateOutput(level.getGameTime());
-        if (signalChanged) { 
-            level.updateNeighbourForOutputSignal(pos, this);
-            level.updateNeighborsAt(pos, this);
+        if (signalChanged && level instanceof ServerLevel sl) { 
+            sl.updateNeighbourForOutputSignal(pos, this);
+            sl.updateNeighborsAt(pos, this);
+            BlockPos np = pos.relative(state.getValue(FACING));
+            if(this.directCharge() && !(sl.getBlockEntity(np) instanceof SimpleRSInOutBlockEntity)){ //TODO if needed, add multi-dir support in the future. 
+                sl.updateNeighborsAt(np, sl.getBlockState(np).getBlock());
+            }
         }
     }
 
@@ -153,10 +170,9 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
 
     // 放置时根据玩家朝向设置方向
     @Override
-    public abstract BlockState getStateForPlacement(BlockPlaceContext ctx);
-    /**
-     * Call ai for help
-     */
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection()).setValue(NORM, Direction.UP); //Figured this is usually more practical
+    }
 
     // 创建方块实体
     @Override
@@ -166,23 +182,29 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
      */
 
     @Override
-    public abstract int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction dir);
-    /**
-     * Hook for other blocks to get signal. Call ai for help.
-     */
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction dir) {
+        if(!DirectionHelper.in6Dirs(dir)) return 0;
+        BlockEntity ent = level.getBlockEntity(pos);
+        if (ent instanceof SimpleRSInOutBlockEntity be) {
+            return Math.clamp(be.getOutputByDir(dir.getOpposite()),0,15);
+        }
+        return 0;
+    }
 
-    @Override
-    public abstract int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction);
-    /**
-     * "Piercing" signal
-     */
+    @Override 
+    public int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction dir) {
+        if(!this.directCharge()) return 0;
+        return this.getSignal(state, level, pos, dir);
+    }
+
+    /** Override this and return true to enable direct powering. Currently works for all directions but only updates FACING. */
+    protected boolean directCharge(){return false;}
 
     // 注册方块状态
     @Override
-    protected abstract void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder);
-    /**
-     * builder.add(FACING, HORI_ROT, ...);
-     */
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, NORM);
+    }
 
     @Override
     public abstract VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context);
@@ -195,24 +217,34 @@ public abstract class SimpleRSInOutBlock extends Block implements EntityBlock {
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return this.getShape(state, level, pos, context);
     }
+    
+    protected BlockState realRotate(BlockState state, Direction axis){
+        BlockState s = rotFacing(state, axis);
+        s = rotNorm(s, axis);
+        return s;
+    }
 
-    /** Interface for real rotation. If your block doesn't need to rotate other than y, just do
-     * return rotate(state, Rotation.CLOCKWISE_90)
-     */
-    protected abstract BlockState realRotate(BlockState state, Direction axis);
+    private BlockState rotFacing(BlockState state, Direction axis){
+        return state.setValue(FACING, DirectionHelper.rotate(state.getValue(FACING), axis));
+    }
 
-    // 支持方块被旋转
+    private BlockState rotNorm(BlockState state, Direction axis){
+        return state.setValue(NORM, DirectionHelper.rotate(state.getValue(NORM), axis));
+    }
+
     @Override
-    public abstract BlockState rotate(BlockState state, Rotation rot);
-    /**
-     * Call ai for help
-     */
+    public BlockState rotate(BlockState state, Rotation rot) { //Suspected problem in prev one. Not used anyway. 
+        if (state == null || rot == null) return state; 
+        Direction rd = rot.rotate(state.getValue(FACING));
+        if (rd == null) return state; 
+        return state.setValue(FACING, rd);
+    }
 
     @Override
-    public abstract BlockState mirror(BlockState state, Mirror mirror);
-    /**
-     * Call ai for help
-     */
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        Rotation rot = mirror.getRotation(state.getValue(FACING));
+        return rotate(state, rot);
+    }
 
     @Override
     public abstract List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder params);

@@ -3,6 +3,8 @@ package com.yinhe233.redstoneflightcontrolset.block_entity;
 import java.util.HashMap;
 
 import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
+import com.yinhe233.redstoneflightcontrolset.block.SimpleRSInOutBlock;
+import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 
 import net.minecraft.core.BlockPos;
@@ -12,15 +14,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Holds a few common variables. No signal processing implemented here due to the vast difference between BE logics */
+/** Holds a few common variables. No signal processing implemented here due to the vast difference between BE logics 
+*/
 public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     protected Direction[] dirs = new Direction[6]; //{front, left, right, back, up, down}
     protected HashMap<Direction, Integer> dir2Index = new HashMap<Direction, Integer>();
     protected BlockPos[] neighbors = new BlockPos[6];
     protected int forceUpdateCounter = 0; 
-    protected int forceUpdateAt = 1200; // Every this much tick send a forced direction update, so it'll work with mods rotating blocks in weird ways.
+    protected final int FORCE_UPDATE_AT = 1200; // Every this much tick send a forced direction update, so it'll work with mods rotating blocks in weird ways.
     private long lastUpdatedTick = 0; 
     protected boolean errored = false; 
+
 
     /** To make a two-arg constructor: 
      * this(BlockEntityRegister.YOUR_BE.get(), pos, state)
@@ -33,10 +37,64 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     /** Returns directions in {front, left, right, back, up, down} */
-    public abstract Direction[] getDirs(Direction facing, Direction norm);
+    public Direction[] getDirs(Direction facing, Direction norm){
+        if (errored) return new Direction[6];
+        return new Direction[] {
+            facing, 
+            DirectionHelper.fakeCross(norm, facing), 
+            DirectionHelper.fakeCross(facing, norm), 
+            facing.getOpposite(),
+            norm, 
+            norm.getOpposite()
+        };
+    }
 
-    /** Update this.dirs */
-    public abstract void updateDirs();
+    public boolean updateDirs(){
+        if (errored) return false; 
+        BlockState selfState = this.getBlockState();
+        if (selfState == null) {
+            raiseError();
+            return false;
+        }
+        Direction facing = selfState.getValue(SimpleRSInOutBlock.FACING);
+        Direction norm = selfState.getValue(SimpleRSInOutBlock.NORM);
+        if (MathHelper.hasNull(new Object[] {facing, norm})) {
+            raiseError();
+            return false;
+        }
+        if (DirectionHelper.isParallel(facing, norm)){
+            wrongRotation(); 
+            return false;
+        }
+        this.dirs = getDirs(facing, norm); 
+        this.dir2Index.clear();
+        for(int i=0; i<this.dirs.length; i++){
+            this.dir2Index.put(this.dirs[i], i);
+        }
+        return true;
+    }
+
+    /** Handles when rotation is applied wrongly and goes into facing not perp to norm */
+    protected void wrongRotation(){
+        correctRotation();
+        String pos = "UNKNOWN"; 
+        if(worldPosition != null){
+            pos = worldPosition.toString();
+        }
+        String msg = "[RSFC]" +
+            RedstoneFlightControlSet.trans("error", "1") +pos+ 
+            RedstoneFlightControlSet.trans("wrongrot", "2");
+            RedstoneFlightControlSet.LOGGER.error(msg); 
+        if(level instanceof ServerLevel sl) {
+            RedstoneFlightControlSet.sayAtA(sl.getServer(), msg);
+        }
+    }
+
+    protected void correctRotation(){
+        if(level == null || level.isClientSide()) return; 
+        BlockState bs = this.getBlockState();
+        level.setBlock(worldPosition, bs.setValue(SimpleRSInOutBlock.NORM, DirectionHelper.rndDirNotPara(bs.getValue(SimpleRSInOutBlock.FACING))), 3);
+    }
 
     public BlockPos[] neighborPoses(Direction[] dirs){
         BlockPos[] poses = new BlockPos[dirs.length]; 
@@ -62,9 +120,9 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     }
 
     public void updateAll(){
-        if (errored) return;
-        this.updateDirs();
-        this.updateNeighborPoses();
+        if(this.updateDirs()){
+            this.updateNeighborPoses();
+        }   
     }
 
     /** Enforces a block update. Used in menu-based blocks. Provided as a toolfunc. Is NOT called in the common process */
@@ -97,7 +155,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
         if(level.getBlockEntity(nb) instanceof SimpleRSInOutBlockEntity srbe){
             return srbe.getOutputByDir(dir_nb_to);
         }
-        return MathHelper.compressInt(rsGetHelper(nb, p1)-rsGetHelper(nb, n1), rsGetHelper(nb, p2)-rsGetHelper(nb, n2), 4);
+        return MathHelper.compressInt(new int[] {rsGetHelper(nb, p1)-rsGetHelper(nb, n1), rsGetHelper(nb, p2)-rsGetHelper(nb, n2)}, RedstoneFlightControlSet.S_DIGITS);
     }
 
     protected int[] getInputs(){
@@ -122,7 +180,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     protected void forceUpdateAdd(){
         if (errored) return;
         this.forceUpdateCounter++; 
-        if(this.forceUpdateCounter > forceUpdateAt){
+        if(this.forceUpdateCounter > FORCE_UPDATE_AT){
             this.forceUpdateCounter = 0;
             this.updateAll();
         }
@@ -159,6 +217,11 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
     public boolean shouldUpdate(long tickTime) {
         if (errored) return false; 
         return tickTime != lastUpdatedTick;
+    }
+
+    /** One-time reset internal tick clock to allow for a forced update. Should call updateOutput(1) after calling this. */
+    protected void crackUpdateProtection(){
+        this.lastUpdatedTick = 0;
     }
 
     protected void raiseError(){

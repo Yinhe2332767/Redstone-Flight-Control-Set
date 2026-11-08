@@ -2,17 +2,13 @@ package com.yinhe233.redstoneflightcontrolset.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-// import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-// import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-// import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
-// import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -26,6 +22,7 @@ import com.yinhe233.redstoneflightcontrolset.block_entity.SignalProcessorBlockEn
 import com.yinhe233.redstoneflightcontrolset.block_entity.SimpleRSInOutBlockEntity;
 import com.yinhe233.redstoneflightcontrolset.menu.AnalogMetMenu;
 import com.yinhe233.redstoneflightcontrolset.register.ItemRegister;
+import com.yinhe233.redstoneflightcontrolset.utils.DirectionHelper;
 
 public class AnalogMetBlock extends SignalProcessorBlock implements MenuedBlock{
 
@@ -34,14 +31,15 @@ public class AnalogMetBlock extends SignalProcessorBlock implements MenuedBlock{
     }
 
     @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, Direction direction){
-        if(direction == state.getValue(FACING).getOpposite()) return false; 
-        return true;
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        Direction fc = ctx.getClickedFace().getOpposite();
+        return this.defaultBlockState().setValue(FACING, fc).setValue(NORM, DirectionHelper.rndDirNotPara(fc)); //Figured this is usually more practical
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return this.defaultBlockState().setValue(FACING, ctx.getClickedFace().getOpposite());
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, Direction direction){
+        if(direction == state.getValue(FACING).getOpposite()) return false; 
+        return true;
     }
 
     @Override
@@ -72,7 +70,7 @@ public class AnalogMetBlock extends SignalProcessorBlock implements MenuedBlock{
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction dir) {
         if (level.getBlockEntity(pos) instanceof SignalProcessorBlockEntity be) {
-            return be.getOutput();
+            return be.getOutputByDir(dir);
         }
         return 0;
     }

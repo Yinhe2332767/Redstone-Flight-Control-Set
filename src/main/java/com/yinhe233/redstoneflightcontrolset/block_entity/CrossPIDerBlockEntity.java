@@ -4,12 +4,12 @@ import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 // import com.yinhe233.redstoneflightcontrolset.utils.debugerFc;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class CrossPIDerBlockEntity extends PIDerBlockEntity{
     
-
     public CrossPIDerBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.CROSS_PIDER_BE.get(), pos, state);
     }
@@ -20,6 +20,12 @@ public class CrossPIDerBlockEntity extends PIDerBlockEntity{
 
     public CrossPIDerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean ghost){
         super(type, pos, state, ghost);
+    }
+
+    @Override 
+    public int getOutputByDir(Direction side){
+        int rst = super.getOutputByDir(side); 
+        return rst;
     }
 
     @Override //{front, left, right, back, up, down} -> neighbor's, to dir of this {front, back, left, right}

@@ -23,14 +23,21 @@ public class CreativeTabRegister {
                         output.accept(new ItemStack(BlockRegister.PWMER.get()));
                         output.accept(new ItemStack(BlockRegister.PIDER.get()));
                         output.accept(new ItemStack(BlockRegister.CROSS_PIDER.get()));
-                        output.accept(new ItemStack(BlockRegister.OSCI_DETECTOR.get()));
                         output.accept(new ItemStack(BlockRegister.SPIDER.get()));
+                        output.accept(new ItemStack(BlockRegister.BIRDER.get()));
+                        output.accept(new ItemStack(BlockRegister.CROSS_BIRDER.get()));
+                        output.accept(new ItemStack(BlockRegister.SBIRDER.get()));
+                        output.accept(new ItemStack(BlockRegister.OSCI_DETECTOR.get()));
                         output.accept(new ItemStack(BlockRegister.HOLC.get()));
                         output.accept(new ItemStack(BlockRegister.SINER.get())); 
                         output.accept(new ItemStack(BlockRegister.SINER_MIRRORED.get())); 
                         output.accept(new ItemStack(BlockRegister.MIXER.get()));
+                        output.accept(new ItemStack(BlockRegister.SMIXER.get()));
                         
                         output.accept(new ItemStack(BlockRegister.MOSFET.get()));
+                        output.accept(new ItemStack(BlockRegister.MOSFETL.get()));
+                        output.accept(new ItemStack(BlockRegister.MOSFETR.get()));
+                        output.accept(new ItemStack(BlockRegister.MOSFETD.get()));
                         output.accept(new ItemStack(BlockRegister.ADD_MINUSER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_ADDER.get()));
                         output.accept(new ItemStack(BlockRegister.FOUR_MINUSER.get()));

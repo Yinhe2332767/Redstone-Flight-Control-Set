@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "redstoneflightcontrolset:cross_pider" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstoneflightcontrolset:cross_birder"
+  }
+}

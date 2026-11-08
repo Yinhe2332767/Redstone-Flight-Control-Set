@@ -22,6 +22,15 @@ public class MenuRegister {
             )
         );
 
+    // public static final DeferredHolder<MenuType<?>, MenuType<BirderMenu>> BIRDER_MENU =
+    //     MENUS.register("birder_menu",
+    //         () -> IMenuTypeExtension.create(
+    //             (containerId, inv, extraData) -> {
+    //                 return new BirderMenu(containerId, inv, extraData);
+    //             }
+    //         )
+    //     );
+
     public static final DeferredHolder<MenuType<?>, MenuType<OscillationDetectorMenu>> OSCI_MENU =
         MENUS.register("osci_menu",
             () -> IMenuTypeExtension.create(

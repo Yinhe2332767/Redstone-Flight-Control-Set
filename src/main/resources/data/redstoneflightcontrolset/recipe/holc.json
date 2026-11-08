@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": { "item": "minecraft:comparator" },
+    "R": { "item": "minecraft:repeater"},
+    "S": { "item": "minecraft:redstone"}
+  },
+  "pattern": [
+    "RR",
+    "S#"
+  ],
+  "result": {
+    "count": 2,
+    "id": "redstoneflightcontrolset:holc"
+  }
+}

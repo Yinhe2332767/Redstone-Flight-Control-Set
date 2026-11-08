@@ -1,5 +1,6 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
+import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
 import com.yinhe233.redstoneflightcontrolset.utils.MathHelper;
 
@@ -21,7 +22,9 @@ public class SPairedInputBlockEntity extends PairedIOBlockEntity{
     protected int[] getInputs(){
         int[] signals = new int[6]; 
         for(int i=0; i<signals.length; i++){
-            if(i == 3) signals[i] = getSNeighborOutput(this.neighbors[i], this.dirs[0], this.dirs[0], this.dirs[3], this.dirs[1], this.dirs[2]);
+            if(i == 3) signals[i] = getSNeighborOutput(this.neighbors[i], this.dirs[0], 
+                this.dirs[3], this.dirs[0], 
+                this.dirs[2], this.dirs[1]);
             else signals[i] = getNeighborOutput(this.neighbors[i], this.dirs[i].getOpposite()); 
         }
         return signals;
@@ -45,7 +48,7 @@ public class SPairedInputBlockEntity extends PairedIOBlockEntity{
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {
         int[] bb = new int[3]; 
         if(back != 0){
-            bb = MathHelper.uncompressInt(back, 4, 3);
+            bb = MathHelper.uncompressInt(back, RedstoneFlightControlSet.S_DIGITS, 3);
         }
         int sumA = left - up; 
         int sumB = right - down;
@@ -53,6 +56,6 @@ public class SPairedInputBlockEntity extends PairedIOBlockEntity{
             Math.clamp(sumA + bb[0], -15, 15), 
             Math.clamp(sumB + bb[1], -15, 15),
             bb[2]
-        }, 4), 0, 0, 0, 0, 0};
+        }, RedstoneFlightControlSet.S_DIGITS), 0, 0, 0, 0, 0};
     }
 }

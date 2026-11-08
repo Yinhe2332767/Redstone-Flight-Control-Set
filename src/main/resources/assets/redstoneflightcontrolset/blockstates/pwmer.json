@@ -1,16 +1,318 @@
 {
   "variants": {
-    "facing=north,activated=false": { "model": "redstoneflightcontrolset:block/pwmer", "y": 0},
-    "facing=east,activated=false":  { "model": "redstoneflightcontrolset:block/pwmer", "y": 90},
-    "facing=south,activated=false": { "model": "redstoneflightcontrolset:block/pwmer", "y": 180},
-    "facing=west,activated=false":  { "model": "redstoneflightcontrolset:block/pwmer", "y": 270},
-    "facing=up,activated=false":  { "model": "redstoneflightcontrolset:block/pwmer"},
-    "facing=down,activated=false":  { "model": "redstoneflightcontrolset:block/pwmer"},
-    "facing=north,activated=true": { "model": "redstoneflightcontrolset:block/pwmer_active", "y": 0},
-    "facing=east,activated=true":  { "model": "redstoneflightcontrolset:block/pwmer_active", "y": 90},
-    "facing=south,activated=true": { "model": "redstoneflightcontrolset:block/pwmer_active", "y": 180},
-    "facing=west,activated=true":  { "model": "redstoneflightcontrolset:block/pwmer_active", "y": 270},
-    "facing=up,activated=true":  { "model": "redstoneflightcontrolset:block/pwmer_active"},
-    "facing=down,activated=true":  { "model": "redstoneflightcontrolset:block/pwmer_active"}
+    "facing=north,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 90,
+      "y": 0
+    },
+    "facing=down,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 180,
+      "y": 0
+    },
+    "facing=south,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": -90,
+      "y": 0
+    },
+    "facing=up,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": -90,
+      "y": 0
+    },
+    "facing=east,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 0,
+      "y": 90
+    },
+    "facing=east,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 0,
+      "y": 90
+    },
+    "facing=down,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 180,
+      "y": 90
+    },
+    "facing=up,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": -90,
+      "y": 90
+    },
+    "facing=south,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 0,
+      "y": 180
+    },
+    "facing=south,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 0,
+      "y": 180
+    },
+    "facing=down,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 180,
+      "y": 180
+    },
+    "facing=up,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": -90,
+      "y": 180
+    },
+    "facing=west,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 0,
+      "y": -90
+    },
+    "facing=west,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 0,
+      "y": -90
+    },
+    "facing=east,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer_ne",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=east,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=south,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=south,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=up,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=up,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=west,norm=east,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=west,norm=west,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=north,norm=south,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=north,norm=north,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=down,norm=up,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+    "facing=down,norm=down,activated=false": {
+      "model": "redstoneflightcontrolset:block/pwmer"
+    },
+
+    "facing=north,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 90,
+      "y": 0
+    },
+    "facing=down,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 90,
+      "y": 0
+    },
+    "facing=south,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 180,
+      "y": 0
+    },
+    "facing=south,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 180,
+      "y": 0
+    },
+    "facing=up,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": -90,
+      "y": 0
+    },
+    "facing=up,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": -90,
+      "y": 0
+    },
+    "facing=east,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 0,
+      "y": 90
+    },
+    "facing=east,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 0,
+      "y": 90
+    },
+    "facing=down,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 180,
+      "y": 90
+    },
+    "facing=up,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": -90,
+      "y": 90
+    },
+    "facing=south,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 0,
+      "y": 180
+    },
+    "facing=south,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 0,
+      "y": 180
+    },
+    "facing=down,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 180,
+      "y": 180
+    },
+    "facing=up,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": -90,
+      "y": 180
+    },
+    "facing=west,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 0,
+      "y": -90
+    },
+    "facing=west,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 0,
+      "y": -90
+    },
+    "facing=east,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active_ne",
+      "x": 180,
+      "y": -90
+    },
+    "facing=east,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=east,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=south,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=south,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=up,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=up,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=west,norm=east,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=west,norm=west,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=north,norm=south,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=north,norm=north,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=down,norm=up,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    },
+    "facing=down,norm=down,activated=true": {
+      "model": "redstoneflightcontrolset:block/pwmer_active"
+    }
+    
   }
 }
