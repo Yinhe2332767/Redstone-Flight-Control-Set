@@ -22,10 +22,10 @@ public class SignalPasserBlockEntity extends SignalFullBlockEntity{
         return new Direction[] {Direction.NORTH, Direction.WEST, Direction.EAST, Direction.SOUTH, Direction.UP, Direction.DOWN};
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return this.neighbors;
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return this.neighbors;
+    // }
 
     @Override
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {

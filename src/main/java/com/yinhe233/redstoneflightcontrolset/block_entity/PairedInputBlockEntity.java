@@ -33,10 +33,10 @@ public class PairedInputBlockEntity extends PairedIOBlockEntity{
         return sum;
     }
 
-    @Override
-    public BlockPos[] getOutputPoses(){
-        return new BlockPos[] {this.neighbors[0], this.neighbors[3]}; 
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses(){
+    //     return new BlockPos[] {this.neighbors[0], this.neighbors[3]}; 
+    // }
 
     @Override
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {

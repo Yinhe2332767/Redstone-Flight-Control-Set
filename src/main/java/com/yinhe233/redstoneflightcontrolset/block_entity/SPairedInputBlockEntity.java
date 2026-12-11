@@ -19,15 +19,10 @@ public class SPairedInputBlockEntity extends PairedIOBlockEntity{
     }
 
     @Override
-    protected int[] getInputs(){
-        int[] signals = new int[6]; 
-        for(int i=0; i<signals.length; i++){
-            if(i == 3) signals[i] = getSNeighborOutput(this.neighbors[i], this.dirs[0], 
-                this.dirs[3], this.dirs[0], 
-                this.dirs[2], this.dirs[1]);
-            else signals[i] = getNeighborOutput(this.neighbors[i], this.dirs[i].getOpposite()); 
-        }
-        return signals;
+    public int[] getInputs(){
+        int[] rst = super.getInputs(); 
+        rst[3] = getSNeighborOutput(neighbors[3], dirs[0]);
+        return rst;
     }
 
     @Override
@@ -39,10 +34,10 @@ public class SPairedInputBlockEntity extends PairedIOBlockEntity{
         return false; 
     }
 
-    @Override
-    public BlockPos[] getOutputPoses(){
-        return new BlockPos[] {this.neighbors[0]}; 
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses(){
+    //     return new BlockPos[] {this.neighbors[0]}; 
+    // }
 
     @Override
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {

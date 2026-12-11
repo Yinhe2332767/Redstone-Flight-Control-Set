@@ -23,8 +23,8 @@ public class QuadDecoderBlockEntity extends SignalFullBlockEntity{
         return new int[] {up+right-down-left, back-front, front-back, up+left-down-right, front+back, -front-back};
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return this.neighbors;
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return this.neighbors;
+    // }
 }

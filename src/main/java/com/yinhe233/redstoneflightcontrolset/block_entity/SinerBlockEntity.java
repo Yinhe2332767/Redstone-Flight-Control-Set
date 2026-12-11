@@ -1,6 +1,6 @@
 package com.yinhe233.redstoneflightcontrolset.block_entity;
 
-import java.util.ArrayList;
+// import java.util.ArrayList;
 
 import com.yinhe233.redstoneflightcontrolset.RedstoneFlightControlSet;
 import com.yinhe233.redstoneflightcontrolset.register.BlockEntityRegister;
@@ -24,7 +24,7 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
     private double theta2 = 0;
     private double theta3 = 0;
     private double theta4 = 0;
-    private ArrayList<Double> thetaMs = new ArrayList<Double>();
+    // private ArrayList<Double> thetaMs = new ArrayList<Double>();
     private boolean otherway = false; 
     private double thetaBuffer = 0;
     // private double theta0 = 0;
@@ -32,8 +32,12 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
     // private double rpt = 0; 
     // private double thetaThrough = 0; 
     // private final int CALI_TIME = 20; //Every how much ticks to update rpm count
+    private int s1; 
+    private int s2; 
+    private int s3; 
+    private int s4;
 
-    double debugT1 = 0;
+    // double debugT1 = 0;
 
     public SinerBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.SINER_BE.get(), pos, state);
@@ -46,14 +50,8 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
     @Override //{front, left, right, back, up, down} -> neighbor's, to dir of this {front, back, left, right}
     protected int[] getInputs(){
         int[] signals = new int[6]; 
-        signals[3] = getSNeighborOutput(this.neighbors[3], this.dirs[0],
-            this.dirs[3], this.dirs[0],
-            this.dirs[2], this.dirs[1]
-        );
-        signals[1] = getSNeighborOutput(this.neighbors[1], this.dirs[2], 
-            this.dirs[3], this.dirs[0],
-            this.dirs[2], this.dirs[1]
-        );
+        signals[3] = getSNeighborOutput(this.neighbors[3], this.dirs[0]);
+        signals[1] = getSNeighborOutput(this.neighbors[1], this.dirs[2]);
         signals[2] = getNeighborOutput(this.neighbors[2], this.dirs[1]);
         return signals;
     } //take 3, 1, 2
@@ -61,8 +59,7 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
     private int sigHelper(double ws, double ad, double theta, int right){
         // W=sin, S=-sin, A=-cos, D=cos. If otherway, A<->D
         double sig = ws * Math.cos(theta);
-        if(this.otherway) {sig += ad * Math.sin(theta);}
-        else {sig -= ad * Math.sin(theta);}
+        sig -= ad * Math.sin(theta);
         return Math.clamp(((int)sig) + right, -outLim, outLim);
     }
 
@@ -72,25 +69,25 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
         return MathHelper.in2pi(y < 0 ? Math.PI-ang : ang);
     }
 
-    protected double getTheta0(double rpt){
-        double rst = 0;
-        int n = thetaMs.size();
-        double rbf = 0; 
-        for(int i=0; i<n; i++){
-            rst += thetaMs.get(i) + rbf; 
-            rbf += rpt;
-            if(otherway){
-                if(i<n-1 && thetaMs.get(i) < thetaMs.get(i+1)){
-                    rbf += 2*Math.PI;
-                }
-            }else{
-                if(i<n-1 && thetaMs.get(i) > thetaMs.get(i+1)){
-                    rbf -= 2*Math.PI;
-                }
-            }
-        }
-        return MathHelper.in2pi(rst/n);
-    }
+    // protected double getTheta0(double rpt){
+    //     double rst = 0;
+    //     int n = thetaMs.size();
+    //     double rbf = 0; 
+    //     for(int i=0; i<n; i++){
+    //         rst += thetaMs.get(i) + rbf; 
+    //         rbf += rpt;
+    //         if(otherway){
+    //             if(i<n-1 && thetaMs.get(i) < thetaMs.get(i+1)){
+    //                 rbf += 2*Math.PI;
+    //             }
+    //         }else{
+    //             if(i<n-1 && thetaMs.get(i) > thetaMs.get(i+1)){
+    //                 rbf -= 2*Math.PI;
+    //             }
+    //         }
+    //     }
+    //     return MathHelper.in2pi(rst/n);
+    // }
 
     @Override
     public int processSignal(int back, int left, int right){
@@ -98,7 +95,7 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
         int[] wasd = MathHelper.uncompressInt(back, RedstoneFlightControlSet.S_DIGITS, 3); //ws, ad, cm
         int[] phaseVec = MathHelper.uncompressInt(left, RedstoneFlightControlSet.S_DIGITS); //r-l, f-b
         // Correct theta1
-        thetaBuffer = angleLookup(phaseVec[1], -phaseVec[0]);
+        thetaBuffer = angleLookup(-phaseVec[1], phaseVec[0]); //flip due to S-reading convention
         // if(thetaMs.size()>1){
         //     debugT1 = otherway ? 
         //         -MathHelper.circularMinus(thetaMs.getLast(), thetaBuffer, 2*Math.PI): 
@@ -128,12 +125,17 @@ public class SinerBlockEntity extends SignalProcessorBlockEntity implements Menu
         theta2 = MathHelper.circularAdd(theta1, Math.PI/2, 2*Math.PI);
         theta3 = MathHelper.circularAdd(theta2, Math.PI/2, 2*Math.PI);
         theta4 = MathHelper.circularAdd(theta3, Math.PI/2, 2*Math.PI);
-        int s1 = sigHelper(wasd[0], wasd[1], theta1, right+wasd[2]);
-        int s2 = sigHelper(wasd[0], wasd[1], theta2, right+wasd[2]);
-        int s3 = sigHelper(wasd[0], wasd[1], theta3, right+wasd[2]);
-        int s4 = sigHelper(wasd[0], wasd[1], theta4, right+wasd[2]);
-        // debugerFc.logArr("DEBUG_ARR: [theta1, theta2, theta3, theta4, sig1, sig2, sig3, sig4]", 
-        //     new double[] {theta1, theta2, theta3, theta4, s1,s2,s3,s4}
+        s1 = sigHelper(wasd[0], wasd[1], theta1, right+wasd[2]);
+        s3 = sigHelper(wasd[0], wasd[1], theta3, right+wasd[2]);
+        if(otherway){
+            s4 = sigHelper(wasd[0], wasd[1], theta2, right+wasd[2]);
+            s2 = sigHelper(wasd[0], wasd[1], theta4, right+wasd[2]);
+        }else{
+            s2 = sigHelper(wasd[0], wasd[1], theta2, right+wasd[2]);
+            s4 = sigHelper(wasd[0], wasd[1], theta4, right+wasd[2]);
+        }
+        // debugerFc.logArr("DEBUG_ARR: [ws, ad, cm, pvrl, pvfb, theta1, theta2, theta3, theta4, sig1, sig2, sig3, sig4]", 
+        //     new double[] {wasd[0], wasd[1], wasd[2]+right, phaseVec[0], phaseVec[1], theta1, theta2, theta3, theta4, s1,s2,s3,s4}
         // );
         return MathHelper.compressInt(new int[] {
             s1,

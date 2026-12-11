@@ -24,6 +24,15 @@ public class SMixerBlockEntity extends MixerBlockEntity{
     }
 
     @Override
+    public int[] getInputs(){
+        int[] rst = super.getInputs(); 
+        rst[3] = getSNeighborOutput(neighbors[3], dirs[0]);
+        rst[1] = getSNeighborOutput(neighbors[1], dirs[2]);
+        rst[2] = getSNeighborOutput(neighbors[2], dirs[1]);
+        return rst;
+    }
+
+    @Override
     public int processSignal(int back, int left, int right){ 
         int[] b = MathHelper.uncompressInt(back, RedstoneFlightControlSet.S_DIGITS,3);
         int[] l = MathHelper.uncompressInt(left, RedstoneFlightControlSet.S_DIGITS,3);

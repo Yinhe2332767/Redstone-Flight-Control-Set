@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class CrossBirderBlockEntity extends PIDerBlockEntity{ 
+public class CrossBirderBlockEntity extends CrossPIDerBlockEntity{ 
 
     public CrossBirderBlockEntity(BlockPos pos, BlockState state) {
         this(BlockEntityRegister.CROSS_BIRDER_BE.get(), pos, state);

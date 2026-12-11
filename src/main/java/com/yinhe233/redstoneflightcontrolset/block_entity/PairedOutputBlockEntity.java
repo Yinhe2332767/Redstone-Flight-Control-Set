@@ -27,10 +27,10 @@ public class PairedOutputBlockEntity extends PairedIOBlockEntity{
         return false; 
     }
 
-    @Override
-    public BlockPos[] getOutputPoses(){
-        return new BlockPos[] {this.neighbors[1],this.neighbors[2],this.neighbors[4],this.neighbors[5]}; 
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses(){
+    //     return new BlockPos[] {this.neighbors[1],this.neighbors[2],this.neighbors[4],this.neighbors[5]}; 
+    // }
 
     protected int processHelper(int a, boolean pos){
         if(pos && a>0)return a;

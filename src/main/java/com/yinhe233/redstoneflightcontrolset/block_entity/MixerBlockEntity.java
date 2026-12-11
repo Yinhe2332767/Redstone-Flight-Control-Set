@@ -32,12 +32,15 @@ public class MixerBlockEntity extends PWMerBlockEntity implements MenuedBlockEnt
     protected void saveAdditional(CompoundTag tag, Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putIntArray("mix_weights", MathHelper.packgeIntoInts(weights, W_PACKAGE_SCALER));
+        tag.putShort("mix_maxo", (short)this.rs_max); 
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, Provider registries) {
         super.loadAdditional(tag, registries);
         this.weights = MathHelper.unpackFromInts(tag.getIntArray("mix_weights"), W_PACKAGE_SCALER);
+        this.rs_max = tag.getShort("mix_maxo");
+        if(this.rs_max == 0) this.rs_max=19;
     }
 
     /** {wi, wp, wd, vi, ni, nd, di, dd, dclim, maxo, lm, rm, lt, rt}

@@ -14,11 +14,11 @@ public abstract class SignalProcessorBlockEntity extends SimpleRSInOutBlockEntit
         super(type, pos, state);
     }
 
-    @Override
-    public BlockPos[] getOutputPoses(){
-        if (errored) return new BlockPos[1];
-        return new BlockPos[] {this.neighbors[0]}; 
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses(){
+    //     if (errored) return new BlockPos[1];
+    //     return new BlockPos[] {this.neighbors[0]}; 
+    // }
 
     @Override
     public boolean updateOutput(long tickTime) {

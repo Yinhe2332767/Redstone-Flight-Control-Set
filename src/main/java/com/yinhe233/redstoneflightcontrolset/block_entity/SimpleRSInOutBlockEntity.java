@@ -137,9 +137,10 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
 
     private int rsGetHelper(BlockPos nb, Direction dir_nb_to){
         if (errored) return 0;
-        return Math.max(
-            level.getSignal(nb, dir_nb_to), 
-            level.getDirectSignal(nb, dir_nb_to.getOpposite()));
+        return Math.clamp(Math.max(
+            level.getSignal(nb, dir_nb_to.getOpposite()), 
+            level.getDirectSignal(nb, dir_nb_to.getOpposite())
+        ),0,15);
     }
 
     protected int getNeighborOutput(BlockPos nb, Direction dir_nb_to){
@@ -158,6 +159,17 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
         return MathHelper.compressInt(new int[] {rsGetHelper(nb, p1)-rsGetHelper(nb, n1), rsGetHelper(nb, p2)-rsGetHelper(nb, n2)}, RedstoneFlightControlSet.S_DIGITS);
     }
 
+    /** Shortcut default to nb's dir[0]-dir[3], dir[1]-dir[2] (so flipped for self)
+     * So turns out this was the opposite from the very begining... 
+     * Just gonna keep it for less update issue
+    */
+    protected int getSNeighborOutput(BlockPos nb, Direction dir_nb_to){
+        return getSNeighborOutput(nb, dir_nb_to, 
+            this.dirs[0], this.dirs[3],
+            this.dirs[1], this.dirs[2]
+        );
+    }
+
     protected int[] getInputs(){
         int[] signals = new int[6]; 
         if (errored) return signals;
@@ -167,7 +179,7 @@ public abstract class SimpleRSInOutBlockEntity extends BlockEntity {
         return signals;
     }
 
-    public abstract BlockPos[] getOutputPoses(); 
+    // public abstract BlockPos[] getOutputPoses(); 
     /**
      * return new BlockPos[] {this.neighbors[a], this.neighbors[b], ...}
      */

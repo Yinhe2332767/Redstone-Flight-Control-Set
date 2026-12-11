@@ -29,9 +29,9 @@ public class MOSFETBlockEntity extends SignalFullBlockEntity{
         return up > 0 ? new int[] {back,0,0,0,0,0} : new int[] {0,0,0,0,0,0};
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return new BlockPos[] {this.neighbors[0]};
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return new BlockPos[] {this.neighbors[0]};
+    // }
 
 }

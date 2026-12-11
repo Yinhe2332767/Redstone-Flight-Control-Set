@@ -21,9 +21,9 @@ public class SignalDiffuserBlockEntity extends SignalFullBlockEntity{
         return new int[] {back, back, back, 0, back, back};
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return new BlockPos[] {this.neighbors[0], this.neighbors[1], this.neighbors[2], this.neighbors[4], this.neighbors[5]};
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return new BlockPos[] {this.neighbors[0], this.neighbors[1], this.neighbors[2], this.neighbors[4], this.neighbors[5]};
+    // }
 
 }

@@ -33,8 +33,8 @@ public class SQuadDecoderBlockEntity extends SOutputBlockEntity{
             Math.clamp(-sigWS-sigAD + sigCm, -15, 15)};
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return this.neighbors;
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return this.neighbors;
+    // }
 }

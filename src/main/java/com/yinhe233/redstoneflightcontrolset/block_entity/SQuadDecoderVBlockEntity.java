@@ -34,8 +34,8 @@ public class SQuadDecoderVBlockEntity extends SOutputVBlockEntity{
         };
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return this.neighbors;
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return this.neighbors;
+    // }
 }

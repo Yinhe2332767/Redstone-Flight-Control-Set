@@ -37,8 +37,8 @@ public class DifferShiftPairedOutputBlockEntity extends SignalFullBlockEntity{
         };
     }
 
-    @Override
-    public BlockPos[] getOutputPoses() {
-        return new BlockPos[] {this.neighbors[1],this.neighbors[2]};
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses() {
+    //     return new BlockPos[] {this.neighbors[1],this.neighbors[2]};
+    // }
 }

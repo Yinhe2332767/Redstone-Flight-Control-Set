@@ -26,11 +26,7 @@ public class SPIDerBlockEntity extends CrossPIDerBlockEntity{
     @Override //{front, left, right, back, up, down} -> neighbor's, to dir of this {front, back, left, right}
     protected int[] getInputs(){
         int[] signals = new int[6]; 
-        BlockPos back = this.neighbors[3]; 
-        signals[0] = getSNeighborOutput(back, this.dirs[0], 
-            this.dirs[3], this.dirs[0],
-            this.dirs[2], this.dirs[1]
-        );
+        signals[0] = getSNeighborOutput(this.neighbors[3], this.dirs[0]);
         signals[2] = getNeighborOutput(this.neighbors[1], this.dirs[2]);
         signals[3] = getNeighborOutput(this.neighbors[2], this.dirs[1]);
         return signals;

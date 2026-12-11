@@ -28,10 +28,10 @@ public class SOutputVBlockEntity extends SOutputBlockEntity{
         return false; 
     }
 
-    @Override
-    public BlockPos[] getOutputPoses(){
-        return new BlockPos[] {this.neighbors[1],this.neighbors[2],this.neighbors[4],this.neighbors[0]}; 
-    }
+    // @Override
+    // public BlockPos[] getOutputPoses(){
+    //     return new BlockPos[] {this.neighbors[1],this.neighbors[2],this.neighbors[4],this.neighbors[0]}; 
+    // }
 
     @Override
     public int[] processSignal(int front, int left, int right, int back, int up, int down) {

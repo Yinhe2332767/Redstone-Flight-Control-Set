@@ -37,7 +37,7 @@ public class MixerScreen extends BaseScreen<MixerMenu>{
             RedstoneFlightControlSet.transr("screen", "mixer.wb_tip"))
         );
         local_sliders.add(new SliderWidget(
-            RedstoneFlightControlSet.trans("screen", "rs_maxo"), font, 0, 32, allData[1], 
+            RedstoneFlightControlSet.trans("screen", "rs_maxo"), font, 1, 32, allData[1], 
             RedstoneFlightControlSet.transr("screen", "rs_maxo_tip"))
         );
         for(SliderWidget sd : local_sliders){
